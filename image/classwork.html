@@ -1,75 +1,173 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>class work</title>
-    <link rel="stylesheet" href="classwork.html">
+    <title>GOFAN Church — Welcome Home</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="classwork.css">
 </head>
-
 <body>
-    <div class="main-container">
+    <!-- ================= NAVIGATION ================= -->
+    <header class="navbar">
+        <a href="#home" class="brand">
+            <span class="brand-cross">&#10013;</span>
+            <span>GOFAN <strong>Church</strong></span>
+        </a>
 
-        <div class="hero-container">
-            <h1 class="text-heading">GOFAN Church</h1>
-            <ul>
+        <nav class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#connect">Youth Connect</a>
+            <a href="#giving">Giving</a>
+            <a href="#about">About</a>
+        </nav>
 
-                <li><a href="#">sermons</a></li>
-                <li><a href="#">connect</a></li>
-                <li><a href="#">services</a></li>
-                <li><a href="#">about</a></li>
-                <li><a href="#">home</a></li>
-            </ul>
-
-            <div class="clear"></div>
+        <div class="nav-actions">
+            <a href="#services" class="btn btn-gold">Plan a Visit</a>
+            <button type="button" class="menu-btn" id="menuBtn" aria-label="Toggle navigation">&#9776;</button>
         </div>
-`
-        <div class="hero-text">
-            <h1>more people <br> loving jesus <br> <span>more</span></h1>
+    </header>
 
-            <h2>welcome to church</h2>
-        </div>
-    </div>
-
-    <div class="box-container">
-        <div class="box-1 bg-gold">
-            <div class="box">
-                <h1>wednesday</h1>
-            <p style="font-size: 40px;">5:30pm</p>
+    <!-- ================= HERO ================= -->
+    <section class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="eyebrow">WELCOME TO CHURCH</span>
+            <h1>More People Loving Jesus <span>More</span></h1>
+            <p>
+                A Christ-centered family where faith comes alive, lives are restored, and every generation
+                grows together in worship, word, and community.
+            </p>
+            <div class="hero-buttons">
+                <a href="#services" class="btn btn-gold">Join Us This Week</a>
+                <a href="#giving" class="btn btn-outline">Partner &amp; Give</a>
             </div>
         </div>
-        <div class="box-1 bg-black">
-            <div class="box">
-                <h1>sunday</h1>
-            <p style="font-size: 40px;">8:30pm</p>
+    </section>
+
+    <!-- ================= WEEKLY SERVICES ================= -->
+    <section class="section" id="services">
+        <div class="section-head">
+            <span class="section-tag">Weekly Gatherings</span>
+            <h2>Services &amp; Pastoral Care</h2>
+            <p>Experience the warmth of worship, the depth of Scripture, and compassionate care every week.</p>
+        </div>
+
+        <div class="services-grid">
+            <article class="service-card">
+                <div class="card-media">
+                    <img src="church/wednesday.jpg" alt="Open Bible for Wednesday Midweek Service">
+                    <span class="time-badge">Wednesdays &bull; 5:30 PM</span>
+                </div>
+                <div class="card-body">
+                    <h3>Wednesday Midweek Service</h3>
+                    <p>
+                        Dive deep into God's Word through interactive Bible study, midweek prayer, and
+                        spiritual refreshing for the rest of your week.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="card-media">
+                    <img src="church/sunday.jpg" alt="Sunday Morning Worship Service">
+                    <span class="time-badge">Sundays &bull; 8:30 AM</span>
+                </div>
+                <div class="card-body">
+                    <h3>Sunday Celebration Service</h3>
+                    <p>
+                        Gather with the entire church family for vibrant praise and worship, inspiring
+                        preaching, and heartfelt fellowship.
+                    </p>
+                </div>
+            </article>
+
+            <article class="service-card">
+                <div class="card-media">
+                    <img src="church/counselling.jpg" alt="Peaceful Pastoral Counselling Lounge">
+                    <span class="time-badge">Weekdays &bull; 4:30 PM</span>
+                </div>
+                <div class="card-body">
+                    <h3>Pastoral Counselling</h3>
+                    <p>
+                        Receive confidential spiritual guidance, marriage and family support, and dedicated
+                        one-on-one prayer with our pastoral team.
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= COMMUNITY & GIVING ================= -->
+    <section class="section section-alt" id="connect">
+        <div class="feature-grid">
+            <article class="feature-card">
+                <div class="feature-media">
+                    <img src="church/youth.jpg" alt="GOFAN Youth Connect Fellowship">
+                </div>
+                <div class="feature-body">
+                    <span class="section-tag">Next Generation</span>
+                    <h3>Youth Connect</h3>
+                    <p>
+                        A vibrant space for teens and young adults to build authentic friendships, explore
+                        their purpose, worship together, and make a positive impact in their schools and cities.
+                    </p>
+                    <button type="button" class="btn btn-dark action-toast" data-msg="Youth Connect meets every Friday at 5:00 PM!">Join Youth Connect</button>
+                </div>
+            </article>
+
+            <article class="feature-card" id="giving">
+                <div class="feature-media">
+                    <img src="church/giving.jpg" alt="Church Giving and Community Outreach">
+                </div>
+                <div class="feature-body">
+                    <span class="section-tag">Generosity &amp; Missions</span>
+                    <h3>Giving &amp; Outreach</h3>
+                    <p>
+                        Your generosity fuels local food drives, community care packages, youth mentorship,
+                        and gospel outreach. Every seed sown transforms lives.
+                    </p>
+                    <button type="button" class="btn btn-gold action-toast" data-msg="Thank you for your generous heart! Online giving details are ready.">Donate / Give</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT & FOOTER ================= -->
+    <footer class="site-footer" id="about">
+        <div class="footer-inner">
+            <div>
+                <h3>GOFAN Church</h3>
+                <p>More people loving Jesus more — worshipping, growing, and serving together.</p>
+            </div>
+            <div>
+                <h4>Service Times</h4>
+                <p>Sundays: 8:30 AM &bull; Wednesdays: 5:30 PM &bull; Counselling: 4:30 PM</p>
             </div>
         </div>
-        <div class="box-1 bg-green">
-           <div class="box">
-            <h1>counselling</h1>
-            <p style="font-size: 40px;">4:30pm</p>
-           </div>
-        </div>
+        <p class="copyright">&copy; 2026 GOFAN Church &bull; Redesigned by Ozioma Salome (SaloTechs.dev)</p>
+    </footer>
 
-        <div class="clear"></div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-        <div class="box-4 bg-ash">
-            <div class="box">
-                <h1 style="color: black;">youth</h1>
-            <p style="color: black;">connect</p>
-            </div>
-        </div>
-        <div class="box-5 bg-pink">
-            <div class="box" >
-                <h1 style="color: black;">giving</h1>
-            <p style="color: black;">donate</p>
-            </div>
-        </div>
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        menuBtn?.addEventListener('click', () => navLinks.classList.toggle('open'));
+        navLinks?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
 
-        <div class="clear"></div>
-    </div>
-
+        const toast = document.getElementById('toast');
+        document.querySelectorAll('.action-toast').forEach(btn => {
+            btn.addEventListener('click', () => {
+                toast.textContent = btn.dataset.msg;
+                toast.classList.add('show');
+                clearTimeout(toast._t);
+                toast._t = setTimeout(() => toast.classList.remove('show'), 3000);
+            });
+        });
+    </script>
 </body>
-
 </html>
