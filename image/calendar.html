@@ -3,76 +3,248 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>October 2026 Calendar</title>
+    <title>2026 12-Month Calendar — Eke, Orie, Afor &amp; Nkwo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="calendar.css">
 </head>
 <body>
-    <main class="calendar-card">
-        <header class="calendar-header">
-            <span class="year-badge">2026</span>
-            <h1>OCTOBER 2026</h1>
+    <div class="app-shell">
+        <header class="cal-header">
+            <div class="header-top">
+                <div>
+                    <span class="badge">2026 Annual &amp; Igbo Market Calendar</span>
+                    <h1>2026 Twelve-Month Calendar</h1>
+                    <p class="subtitle">
+                        Tracking all 12 months with the 4-day Igbo market cycle
+                        (<strong>Eke</strong>, <strong>Orie</strong>, <strong>Afor</strong>, <strong>Nkwo</strong>)
+                        &amp; important national and cultural dates.
+                    </p>
+                </div>
+                <div class="header-actions">
+                    <label class="align-select">
+                        <span>Jan 1 Anchor:</span>
+                        <select id="anchorSelect" aria-label="January 1 market day alignment">
+                            <option value="1" selected>Orie (Standard)</option>
+                            <option value="2">Afor (Alt. Local)</option>
+                        </select>
+                    </label>
+                    <button type="button" id="viewModeBtn" class="mode-btn">Spotlight: Full Year</button>
+                </div>
+            </div>
+
+            <div class="controls-bar">
+                <div class="filter-group" id="marketFilters">
+                    <button type="button" class="pill active" data-filter="all">All Days</button>
+                    <button type="button" class="pill eke" data-filter="Eke">Eke</button>
+                    <button type="button" class="pill orie" data-filter="Orie">Orie</button>
+                    <button type="button" class="pill afor" data-filter="Afor">Afor</button>
+                    <button type="button" class="pill nkwo" data-filter="Nkwo">Nkwo</button>
+                    <button type="button" class="pill holiday" data-filter="holiday">&#9733; Important Dates</button>
+                </div>
+
+                <div class="month-jump">
+                    <label for="monthSelect">Jump to Month:</label>
+                    <select id="monthSelect">
+                        <option value="all">All 12 Months</option>
+                    </select>
+                </div>
+            </div>
         </header>
 
-        <table class="calendar">
-            <thead>
-                <tr>
-                    <th>Sun</th>
-                    <th>Mon</th>
-                    <th>Tue</th>
-                    <th>Wed</th>
-                    <th>Thu</th>
-                    <th>Fri</th>
-                    <th>Sat</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="empty"></td>
-                    <td class="empty"></td>
-                    <td class="empty"></td>
-                    <td class="empty"></td>
-                    <td>1</td>
-                    <td>2</td>
-                    <td class="weekend">3</td>
-                </tr>
-                <tr>
-                    <td class="weekend">4</td>
-                    <td>5</td>
-                    <td>6</td>
-                    <td>7</td>
-                    <td>8</td>
-                    <td>9</td>
-                    <td class="weekend">10</td>
-                </tr>
-                <tr>
-                    <td class="weekend">11</td>
-                    <td>12</td>
-                    <td>13</td>
-                    <td>14</td>
-                    <td>15</td>
-                    <td>16</td>
-                    <td class="weekend">17</td>
-                </tr>
-                <tr>
-                    <td class="weekend">18</td>
-                    <td>19</td>
-                    <td>20</td>
-                    <td>21</td>
-                    <td>22</td>
-                    <td>23</td>
-                    <td class="weekend">24</td>
-                </tr>
-                <tr>
-                    <td class="weekend">25</td>
-                    <td>26</td>
-                    <td>27</td>
-                    <td>28</td>
-                    <td>29</td>
-                    <td>30</td>
-                    <td class="weekend">31</td>
-                </tr>
-            </tbody>
-        </table>
-    </main>
+        <section class="important-strip" id="importantStrip">
+            <div class="strip-header">
+                <h2>&#9733; Key 2026 Dates &amp; Market Days</h2>
+                <span class="muted">Click any date to jump to its month</span>
+            </div>
+            <div class="important-list" id="importantList"></div>
+        </section>
+
+        <main class="months-grid" id="monthsGrid"></main>
+
+        <footer class="cal-footer">
+            <p>Designed by Ozioma Salome &bull; SaloTechs.dev &bull; 2026 Cultural &amp; Annual Calendar</p>
+        </footer>
+    </div>
+
+    <script>
+        const MONTHS = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const MARKET_DAYS = ['Eke', 'Orie', 'Afor', 'Nkwo'];
+
+        const IMPORTANT_DATES = {
+            '0-1': { title: "New Year's Day", type: 'National Holiday' },
+            '3-3': { title: 'Good Friday', type: 'National Holiday' },
+            '3-6': { title: 'Easter Monday', type: 'National Holiday' },
+            '4-1': { title: "Workers' Day", type: 'National Holiday' },
+            '4-27': { title: "Children's Day", type: 'National Observance' },
+            '5-12': { title: 'Democracy Day', type: 'National Holiday' },
+            '7-15': { title: 'Iri Ji (New Yam) Season Begins', type: 'Cultural Festival' },
+            '9-1': { title: 'Independence Day', type: 'National Holiday' },
+            '11-25': { title: 'Christmas Day', type: 'National Holiday' },
+            '11-26': { title: 'Boxing Day', type: 'National Holiday' }
+        };
+
+        let jan1Offset = 1; // 0=Eke, 1=Orie, 2=Afor, 3=Nkwo
+        let activeFilter = 'all';
+        let selectedMonth = 'all';
+
+        const monthsGrid = document.getElementById('monthsGrid');
+        const monthSelect = document.getElementById('monthSelect');
+        const importantList = document.getElementById('importantList');
+        const anchorSelect = document.getElementById('anchorSelect');
+        const viewModeBtn = document.getElementById('viewModeBtn');
+
+        MONTHS.forEach((m, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${m} 2026`;
+            monthSelect.appendChild(opt);
+        });
+
+        function getDayOfYear(monthIndex, day) {
+            const start = new Date(2026, 0, 1);
+            const current = new Date(2026, monthIndex, day);
+            return Math.round((current - start) / 86400000);
+        }
+
+        function getMarketDay(monthIndex, day) {
+            const doy = getDayOfYear(monthIndex, day);
+            return MARKET_DAYS[(doy + jan1Offset) % 4];
+        }
+
+        function renderImportantStrip() {
+            importantList.innerHTML = '';
+            Object.entries(IMPORTANT_DATES).forEach(([key, info]) => {
+                const [mIdx, day] = key.split('-').map(Number);
+                const market = getMarketDay(mIdx, day);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'important-chip';
+                btn.innerHTML = `
+                    <span class="imp-date">${MONTHS[mIdx].slice(0, 3)} ${day}</span>
+                    <span class="imp-title">${info.title}</span>
+                    <span class="mkt-mini mkt-${market.toLowerCase()}">${market}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedMonth = String(mIdx);
+                    monthSelect.value = selectedMonth;
+                    renderCalendar();
+                });
+                importantList.appendChild(btn);
+            });
+        }
+
+        function renderCalendar() {
+            monthsGrid.innerHTML = '';
+            const isSingle = selectedMonth !== 'all';
+            monthsGrid.classList.toggle('single-mode', isSingle);
+            viewModeBtn.textContent = isSingle ? 'Show All 12 Months' : 'Spotlight: Full Year';
+
+            const indices = isSingle ? [Number(selectedMonth)] : MONTHS.map((_, i) => i);
+
+            indices.forEach((mIdx) => {
+                const card = document.createElement('section');
+                card.className = 'month-card';
+
+                const daysInMonth = new Date(2026, mIdx + 1, 0).getDate();
+                const firstDay = new Date(2026, mIdx, 1).getDay();
+
+                const header = document.createElement('div');
+                header.className = 'month-header';
+                header.innerHTML = `
+                    <h3>${MONTHS[mIdx]} <span>2026</span></h3>
+                    <button type="button" class="focus-btn">${isSingle ? 'All Months' : 'Focus'}</button>
+                `;
+                header.querySelector('.focus-btn').addEventListener('click', () => {
+                    selectedMonth = isSingle ? 'all' : String(mIdx);
+                    monthSelect.value = selectedMonth;
+                    renderCalendar();
+                });
+                card.appendChild(header);
+
+                const table = document.createElement('div');
+                table.className = 'month-days';
+
+                WEEKDAYS.forEach((w) => {
+                    const wh = document.createElement('div');
+                    wh.className = 'weekday-cell';
+                    wh.textContent = w;
+                    table.appendChild(wh);
+                });
+
+                for (let i = 0; i < firstDay; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'day-cell empty';
+                    table.appendChild(empty);
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const market = getMarketDay(mIdx, d);
+                    const imp = IMPORTANT_DATES[`${mIdx}-${d}`];
+                    const cell = document.createElement('div');
+
+                    const matchesFilter =
+                        activeFilter === 'all' ||
+                        (activeFilter === 'holiday' && Boolean(imp)) ||
+                        activeFilter === market;
+
+                    cell.className = `day-cell mkt-bg-${market.toLowerCase()} ${imp ? 'is-holiday' : ''} ${matchesFilter ? '' : 'dimmed'}`;
+                    if (imp) {
+                        cell.title = `${MONTHS[mIdx]} ${d}, 2026 (${market}) — ${imp.title} (${imp.type})`;
+                    } else {
+                        cell.title = `${MONTHS[mIdx]} ${d}, 2026 — ${market} Market Day`;
+                    }
+
+                    cell.innerHTML = `
+                        <span class="day-num">${d}${imp ? ' ★' : ''}</span>
+                        <span class="mkt-label mkt-${market.toLowerCase()}">${market}</span>
+                        ${imp && isSingle ? `<span class="holiday-note">${imp.title}</span>` : ''}
+                    `;
+                    table.appendChild(cell);
+                }
+
+                card.appendChild(table);
+                monthsGrid.appendChild(card);
+            });
+        }
+
+        document.getElementById('marketFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill');
+            if (!btn) return;
+            document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter;
+            renderCalendar();
+        });
+
+        monthSelect.addEventListener('change', (e) => {
+            selectedMonth = e.target.value;
+            renderCalendar();
+        });
+
+        anchorSelect.addEventListener('change', (e) => {
+            jan1Offset = Number(e.target.value);
+            renderImportantStrip();
+            renderCalendar();
+        });
+
+        viewModeBtn.addEventListener('click', () => {
+            if (selectedMonth !== 'all') {
+                selectedMonth = 'all';
+            } else {
+                selectedMonth = '9'; // Spotlight October 2026
+            }
+            monthSelect.value = selectedMonth;
+            renderCalendar();
+        });
+
+        renderImportantStrip();
+        renderCalendar();
+    </script>
 </body>
 </html>
