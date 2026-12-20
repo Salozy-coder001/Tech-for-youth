@@ -1,0 +1,65 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+.grid-container{
+    background-color: aqua;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    /* grid-template-columns: auto auto; */
+    /* justify-content: space-between; */
+    /* gap: 20px; */
+    row-gap: 10px;
+    column-gap: 20px;
+}
+
+.grid-container div{
+    background-color: rgb(223, 223, 239);
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    border: 2px solid ;
+}
+
+
+.contgrid{
+background-color: blue;
+padding: 20px;
+display: grid;
+grid-template-columns: auto auto auto auto;
+}
+
+.contgrid div{
+    background-color: white;
+    border: 2px solid;
+    text-align: center;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+
+}
+
+.contgrid .header{
+    grid-column-start: 1;
+    grid-column-end: 5;
+}
+.contgrid .menu{
+    grid-column-start: 1;
+    grid-column-end: 2;
+}
+.contgrid .txt{
+    grid-column-start: 1;
+    grid-column-end: 5;
+}
+.contgrid .foooter{
+    grid-column-start: 1;
+    grid-column-end: 5;
+}

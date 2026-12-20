@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#080c14"/>
+  <rect x="80" y="45" width="640" height="360" rx="18" fill="#0f172a" stroke="#c7f814" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="80" y="45" width="640" height="42" rx="18" fill="#1e293b"/>
+  <circle cx="110" cy="66" r="6" fill="#ef4444"/>
+  <circle cx="130" cy="66" r="6" fill="#f59e0b"/>
+  <circle cx="150" cy="66" r="6" fill="#22c55e"/>
+  <text x="400" y="71" fill="#94a3b8" font-family="monospace" font-size="13" text-anchor="middle">Classwork1.js &amp; Classwork2.js</text>
+  <g font-family="monospace" font-size="16">
+    <text x="115" y="130" fill="#64748b">// String &amp; Array Transformations</text>
+    <text x="115" y="168" fill="#22d3ee">const <tspan fill="#f8fafc">squared</tspan> = <tspan fill="#c7f814">numbers</tspan>.<tspan fill="#38bdf8">map</tspan>(n =&gt; n * n);</text>
+    <text x="115" y="204" fill="#22d3ee">const <tspan fill="#f8fafc">filtered</tspan> = <tspan fill="#c7f814">tripled</tspan>.<tspan fill="#38bdf8">filter</tspan>(n =&gt; n &gt; 30);</text>
+    <text x="115" y="240" fill="#22d3ee">const <tspan fill="#f8fafc">total</tspan> = <tspan fill="#c7f814">squared</tspan>.<tspan fill="#38bdf8">reduce</tspan>((a, b) =&gt; a + b, 0);</text>
+  </g>
+  <rect x="115" y="280" width="570" height="90" rx="12" fill="#080c14" stroke="#334155"/>
+  <text x="135" y="312" fill="#34d399" font-family="monospace" font-size="14">&gt; Output: [45, 60, 75, 90]</text>
+  <text x="135" y="342" fill="#c7f814" font-family="monospace" font-size="14">&gt; String Labs: toUpperCase() • slice() • trim()</text>
+</svg>

@@ -4,36 +4,88 @@
     box-sizing: border-box;
 }
 
-.calendar{
-
-    margin: 20px;
-    /* border: 2px solid white;  */
-    width: 50%;
-    border-collapse: collapse;
-    padding: 20px;
-    text-align: center;
-    height: 50vh;
-    
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: #0b0f19;
+    color: #f1f5f9;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px;
 }
 
-th, td {
-    border: 2px solid whitesmoke;
-    background-color: rgb(209, 245, 245);
+.calendar-card {
+    width: min(680px, 100%);
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.calendar-header h1 {
+    font-size: 1.5rem;
+    letter-spacing: 0.08em;
+    color: #22d3ee;
+}
+
+.year-badge {
+    background: rgba(199, 248, 20, 0.14);
+    color: #c7f814;
+    border: 1px solid rgba(199, 248, 20, 0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.calendar {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+    table-layout: fixed;
+}
+
+th,
+td {
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    padding: 16px 8px;
+    font-size: 0.95rem;
 }
 
 th {
-    background-color: blue;
-    color: white;
+    background: #1e293b;
+    color: #22d3ee;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
 }
 
-h1{
-    font-size: large;
-    text-align: center;
-    width: 50%;
-    margin-top: 20px;
-   
+td {
+    background: #0f172a;
+    color: #e2e8f0;
+    transition: background 0.2s ease;
 }
 
-td:nth-child(even){
-    background-color: pink;
+td:not(.empty):hover {
+    background: rgba(34, 211, 238, 0.16);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+td.weekend {
+    background: rgba(34, 211, 238, 0.06);
+    color: #c7f814;
+}
+
+td.empty {
+    background: #0b101b;
 }

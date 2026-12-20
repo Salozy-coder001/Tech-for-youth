@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI Form Components — SaloTechs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="form15.css">
+</head>
+<body>
+    <header class="top-header">
+        <div>
+            <h1>15 Forms &amp; UI Components</h1>
+            <p>Responsive form patterns built with HTML5 &amp; CSS Grid</p>
+        </div>
+        <span class="brand-badge">Tech4Youth UI Lab</span>
+    </header>
+
+    <main class="forms-grid">
+        <!-- Form 1: Request a Demo -->
+        <section class="form-card card-amber">
+            <form class="form demo-form">
+                <h2>Request a Demo</h2>
+                <div class="row-2">
+                    <div>
+                        <label for="f1-fname">First Name</label>
+                        <input type="text" id="f1-fname" placeholder="First name" required>
+                    </div>
+                    <div>
+                        <label for="f1-lname">Last Name</label>
+                        <input type="text" id="f1-lname" placeholder="Last name" required>
+                    </div>
+                </div>
+                <label for="f1-email">Work Email</label>
+                <input type="email" id="f1-email" placeholder="you@company.com" required>
+
+                <label for="f1-phone">Phone (Optional)</label>
+                <input type="tel" id="f1-phone" placeholder="+234 800 000 0000">
+
+                <label for="f1-company">Company Name</label>
+                <input type="text" id="f1-company" placeholder="Company name">
+
+                <label for="f1-role">Role</label>
+                <select id="f1-role" required>
+                    <option value="" selected disabled>Pick one</option>
+                    <option value="developer">Software Developer</option>
+                    <option value="designer">UI/UX Designer</option>
+                    <option value="manager">Product Manager</option>
+                </select>
+                <button type="submit" class="btn btn-green">Request a Demo</button>
+            </form>
+        </section>
+
+        <!-- Form 2: Home Estimate -->
+        <section class="form-card card-rust">
+            <form class="form">
+                <h2>Instant Property Estimate</h2>
+                <p class="card-sub">Tell us about your home and get an instant earning estimate.</p>
+                <input type="text" placeholder="Full Name" required>
+                <input type="text" placeholder="Primary Address" required>
+                <input type="email" placeholder="Email Address" required>
+                <input type="tel" placeholder="Phone Number">
+                <div class="row-2">
+                    <select aria-label="Budget">
+                        <option value="" selected disabled>Budget</option>
+                        <option value="starter">Under $1,000</option>
+                        <option value="mid">$1,000 - $5,000</option>
+                        <option value="pro">$5,000+</option>
+                    </select>
+                    <select aria-label="Expenses">
+                        <option value="" selected disabled>Expenses</option>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-red">Get My Instant Estimate</button>
+            </form>
+        </section>
+
+        <!-- Form 3: Partner Inquiry -->
+        <section class="form-card card-slate">
+            <form class="form">
+                <h2>Become a Partner</h2>
+                <p class="card-sub">Invest and grow with our finance platform.</p>
+                <div class="row-2">
+                    <input type="text" placeholder="First Name" required>
+                    <input type="text" placeholder="Last Name" required>
+                </div>
+                <input type="text" placeholder="Company Name" required>
+                <input type="url" placeholder="Website (https://...)">
+                <input type="text" placeholder="How would you like to partner?">
+                <input type="email" placeholder="Email Address" required>
+                <textarea rows="2" placeholder="Additional Notes"></textarea>
+                <button type="submit" class="btn btn-cyan">Reach Out</button>
+            </form>
+        </section>
+
+        <!-- Form 4: Write to Us -->
+        <section class="form-card card-indigo">
+            <form class="form">
+                <h2>Write to Us</h2>
+                <input type="text" placeholder="First Name" required>
+                <input type="email" placeholder="Work Email" required>
+                <input type="tel" placeholder="Phone Number">
+                <input type="text" placeholder="Career / Role">
+                <input type="text" placeholder="Company Name">
+                <input type="text" placeholder="Country">
+                <input type="text" placeholder="How can we help? (Optional)">
+                <button type="submit" class="btn btn-blue">Send Message</button>
+            </form>
+        </section>
+
+        <!-- Form 5: Contact Support -->
+        <section class="form-card card-violet">
+            <form class="form">
+                <h2>Contact Support</h2>
+                <label for="f5-question">Topic</label>
+                <select id="f5-question" required>
+                    <option value="" selected disabled>Select your question</option>
+                    <option value="billing">Billing &amp; Payments</option>
+                    <option value="technical">Technical Support</option>
+                    <option value="account">Account Access</option>
+                </select>
+                <label for="f5-more">Tell us more</label>
+                <textarea id="f5-more" rows="4" placeholder="Describe how we can help..."></textarea>
+                <label for="f5-email">Your Email Address</label>
+                <input type="email" id="f5-email" placeholder="you@example.com" required>
+                <button type="submit" class="btn btn-purple">Send Email</button>
+            </form>
+        </section>
+
+        <!-- Form 6: Project Collaboration -->
+        <section class="form-card card-dark">
+            <form class="form">
+                <h2>Let's Build Together</h2>
+                <p class="card-sub">
+                    Hello! I'm <strong>Ozioma Salome</strong> at <strong>SaloTechs.dev</strong> (Tech4Youth).
+                    Reach out at <a href="mailto:oziomasalomeonyia88@gmail.com">oziomasalomeonyia88@gmail.com</a>
+                    to discuss your next web or mobile application.
+                </p>
+                <label class="checkbox-row" for="f6-check">
+                    <input type="checkbox" id="f6-check" required>
+                    <span>I've read and agree to the terms and conditions</span>
+                </label>
+                <button type="submit" class="btn btn-lime">Submit Request</button>
+            </form>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const toast = document.getElementById('toast');
+        document.querySelectorAll('.form').forEach(form => {
+            form.addEventListener('submit', e => {
+                e.preventDefault();
+                toast.textContent = 'Form submitted successfully!';
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 2500);
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>

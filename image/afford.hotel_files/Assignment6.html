@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Events</title>
+     <link rel="stylesheet" href="Assignment6.css">
+</head>
+<body>
+
+    <!-- Button to change background color -->
+    <button onclick="changeBackground()">Change Background</button>
+
+    <br><br>
+
+    <!-- Input field for student's name -->
+    <input type="text" id="studentName" placeholder="Enter student's name" onkeyup="displayName()">
+
+    <!-- Area to display the name -->
+    <p id="nameDisplay"></p>
+
+    <br>
+
+    <!-- Button to show alert message -->
+    <button onclick="showMessage()">Show Message</button>
+
+    <script>
+        // Change background color to yellow
+        function changeBackground() {
+            document.body.style.backgroundColor = "yellow";
+        }
+
+        // Display student's name while typing
+        function displayName() {
+            let name = document.getElementById("studentName").value;
+            document.getElementById("nameDisplay").innerHTML = name;
+        }
+
+        // Show alert message
+        function showMessage() {
+            alert("Welcome to JavaScript Events!");
+        }
+    </script>
+
+</body>
+</html>
