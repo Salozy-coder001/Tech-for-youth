@@ -314,7 +314,82 @@ a {
 /* ================= PROJECTS ================= */
 .projects-intro {
     max-width: 820px;
-    margin-bottom: 30px;
+    margin-bottom: 24px;
+}
+
+.projects-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 12px;
+}
+
+.project-search-wrap {
+    flex: 1;
+    min-width: 260px;
+    max-width: 440px;
+}
+
+.project-search-wrap input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--white);
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.project-search-wrap input:focus {
+    border-color: var(--textcolor);
+}
+
+.project-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.filter-btn {
+    background: var(--surface);
+    color: var(--light);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.filter-btn:hover {
+    color: var(--white);
+    border-color: var(--textcolor);
+}
+
+.filter-btn.active {
+    background: var(--textcolor);
+    color: #05070b;
+    border-color: var(--textcolor);
+    font-weight: 700;
+}
+
+.project-count {
+    font-size: 0.85rem;
+    color: var(--light);
+    margin-bottom: 20px;
+}
+
+.repo-link {
+    color: var(--lime);
+}
+
+.repo-link:hover {
+    color: var(--textcolor);
 }
 
 .projects-intro p {

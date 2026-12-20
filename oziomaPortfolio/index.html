@@ -156,11 +156,26 @@
             </p>
         </div>
 
+        <div class="projects-controls">
+            <div class="project-search-wrap">
+                <input type="search" id="projectSearch" placeholder="Search projects by name, ID, or tech (e.g. Forms, CSS Grid, Flutter)..." aria-label="Search projects">
+            </div>
+            <div class="project-filters" id="projectFilters">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="web">Web App</button>
+                <button type="button" class="filter-btn" data-filter="forms">Forms</button>
+                <button type="button" class="filter-btn" data-filter="layout">Layout</button>
+                <button type="button" class="filter-btn" data-filter="js">JavaScript</button>
+                <button type="button" class="filter-btn" data-filter="mobile">Mobile</button>
+            </div>
+        </div>
+        <p id="projectCount" class="project-count">Showing 9 projects</p>
+
         <div class="projects-grid">
-            <article class="project-card">
+            <article class="project-card" data-category="web" data-search="prj-01 travel hotel booking blog html5 css3 responsive">
                 <div class="project-banner">
                     <img src="../image/p-1 (14days proj.)2.jpg" alt="Travel and Hotel Booking Blog">
-                    <span class="project-tag">Web App</span>
+                    <span class="project-tag">PRJ-01 &bull; Web App</span>
                 </div>
                 <div class="project-content">
                     <h3>Travel &amp; Hotel Booking Blog</h3>
@@ -171,14 +186,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>CSS3</span><span>Responsive</span>
                     </div>
-                    <a href="../image/afford.hotel.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/afford.hotel.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/afford.hotel.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="forms" data-search="prj-02 miss 042 registration payment portal html5 css3 forms">
                 <div class="project-banner">
                     <img src="../image/covers/miss042-cover.jpg" alt="Miss 042 Registration Portal">
-                    <span class="project-tag">Forms &amp; Flow</span>
+                    <span class="project-tag">PRJ-02 &bull; Forms &amp; Flow</span>
                 </div>
                 <div class="project-content">
                     <h3>Miss 042 Registration &amp; Payment</h3>
@@ -189,14 +207,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>CSS3</span><span>Forms</span>
                     </div>
-                    <a href="../image/payment.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/payment.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/payment.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="web" data-search="prj-03 gofan church website landing page html5 css3 branding">
                 <div class="project-banner">
                     <img src="../image/covers/gofan-cover.jpg" alt="GOFAN Church Website">
-                    <span class="project-tag">Landing Page</span>
+                    <span class="project-tag">PRJ-03 &bull; Landing Page</span>
                 </div>
                 <div class="project-content">
                     <h3>GOFAN Church Website</h3>
@@ -207,14 +228,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>CSS3</span><span>Branding</span>
                     </div>
-                    <a href="../image/classwork.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/classwork.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/classwork.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="forms" data-search="prj-04 15 form ui collection challenge html5 css3 patterns">
                 <div class="project-banner">
                     <img src="../image/covers/forms-cover.jpg" alt="15-Form UI Collection">
-                    <span class="project-tag">UI Challenge</span>
+                    <span class="project-tag">PRJ-04 &bull; UI Challenge</span>
                 </div>
                 <div class="project-content">
                     <h3>15-Form UI Collection</h3>
@@ -225,14 +249,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>CSS3</span><span>UI Patterns</span>
                     </div>
-                    <a href="../image/form15.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/form15.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/form15.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="layout" data-search="prj-05 october 2026 calendar ui layout html5 css3">
                 <div class="project-banner">
                     <img src="../image/covers/calendar-cover.jpg" alt="October 2026 Calendar UI">
-                    <span class="project-tag">Layout</span>
+                    <span class="project-tag">PRJ-05 &bull; Layout</span>
                 </div>
                 <div class="project-content">
                     <h3>October 2026 Calendar UI</h3>
@@ -243,14 +270,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>CSS3</span><span>Layout</span>
                     </div>
-                    <a href="../image/calendar.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/calendar.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/calendar.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="layout" data-search="prj-06 css grid flexbox showcase architecture html5">
                 <div class="project-banner">
                     <img src="../image/covers/grid-flex-cover.jpg" alt="CSS Grid and Flexbox Showcase">
-                    <span class="project-tag">Architecture</span>
+                    <span class="project-tag">PRJ-06 &bull; Architecture</span>
                 </div>
                 <div class="project-content">
                     <h3>CSS Grid &amp; Flexbox Showcase</h3>
@@ -264,14 +294,15 @@
                     <div class="project-links-row">
                         <a href="../image/grid.html" target="_blank" class="project-link">Grid Demo &rarr;</a>
                         <a href="../image/flexcontainer.html" target="_blank" class="project-link">Flex Demo &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/grid.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="forms" data-search="prj-07 order summary data tables html5 css">
                 <div class="project-banner">
                     <img src="../image/covers/order-cover.jpg" alt="Order Summary and Data Tables">
-                    <span class="project-tag">Structure</span>
+                    <span class="project-tag">PRJ-07 &bull; Structure</span>
                 </div>
                 <div class="project-content">
                     <h3>Order Summary &amp; Tables</h3>
@@ -282,14 +313,17 @@
                     <div class="project-tech">
                         <span>HTML5</span><span>Tables</span><span>CSS</span>
                     </div>
-                    <a href="../image/order.html" target="_blank" class="project-link">View Project &rarr;</a>
+                    <div class="project-links-row">
+                        <a href="../image/order.html" target="_blank" class="project-link">Live Preview &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/order.html" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
+                    </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="js" data-search="prj-08 javascript string array labs es6 logic map filter reduce">
                 <div class="project-banner">
                     <img src="../image/covers/js-labs-cover.svg" alt="JavaScript String and Array Labs">
-                    <span class="project-tag">JavaScript</span>
+                    <span class="project-tag">PRJ-08 &bull; JavaScript</span>
                 </div>
                 <div class="project-content">
                     <h3>JavaScript String &amp; Array Labs</h3>
@@ -303,14 +337,15 @@
                     <div class="project-links-row">
                         <a href="../image/Classwork1.js" target="_blank" class="project-link">Lab 1 &rarr;</a>
                         <a href="../image/Classwork2.js" target="_blank" class="project-link">Lab 2 &rarr;</a>
+                        <a href="https://github.com/Salozy-coder001/Tech-for-youth/blob/main/image/Classwork2.js" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Source</a>
                     </div>
                 </div>
             </article>
 
-            <article class="project-card">
+            <article class="project-card" data-category="mobile" data-search="prj-09 task management mobile app flutter dart">
                 <div class="project-banner">
                     <img src="../image/covers/flutter-task-cover.svg" alt="Task Management Mobile App">
-                    <span class="project-tag">Mobile</span>
+                    <span class="project-tag">PRJ-09 &bull; Mobile</span>
                 </div>
                 <div class="project-content">
                     <h3>Task Management Mobile App</h3>
@@ -321,7 +356,10 @@
                     <div class="project-tech">
                         <span>Flutter</span><span>Dart</span><span>Mobile UI</span>
                     </div>
-                    <span class="project-link muted-link">Flutter Concept</span>
+                    <div class="project-links-row">
+                        <span class="project-link muted-link">Flutter Concept</span>
+                        <a href="https://github.com/Salozy-coder001" target="_blank" rel="noopener noreferrer" class="project-link repo-link">GitHub Profile</a>
+                    </div>
                 </div>
             </article>
         </div>
@@ -391,6 +429,43 @@
         navMenu?.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => navMenu.classList.remove('open'));
         });
+
+        // Project Search & Category Filter
+        const searchInput = document.getElementById('projectSearch');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const projectCount = document.getElementById('projectCount');
+        let activeFilter = 'all';
+
+        function filterProjects() {
+            const q = (searchInput?.value || '').trim().toLowerCase();
+            let visible = 0;
+
+            projectCards.forEach(card => {
+                const cat = card.dataset.category || '';
+                const text = (card.dataset.search || '') + ' ' + card.textContent.toLowerCase();
+                const matchCat = activeFilter === 'all' || cat === activeFilter;
+                const matchQuery = !q || text.includes(q);
+                const show = matchCat && matchQuery;
+                card.style.display = show ? 'flex' : 'none';
+                if (show) visible++;
+            });
+
+            if (projectCount) {
+                projectCount.textContent = `Showing ${visible} of ${projectCards.length} projects`;
+            }
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                filterProjects();
+            });
+        });
+
+        searchInput?.addEventListener('input', filterProjects);
     </script>
 </body>
 
