@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Nigeria General Election — Live Countdown Timer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="election-timer.css">
+</head>
+<body>
+    <main class="timer-shell">
+        <header class="hero-header">
+            <div class="flag-bar" aria-hidden="true">
+                <span class="green"></span>
+                <span class="white"></span>
+                <span class="green"></span>
+            </div>
+            <div class="header-meta">
+                <span class="badge">Civic Countdown &bull; WAT (UTC+1)</span>
+                <span class="live-clock" id="watClock">--:--:-- WAT</span>
+            </div>
+            <h1>2027 Nigeria General Election Countdown</h1>
+            <p class="subtitle">
+                Live countdown to polling day opening (<strong>8:30 AM WAT</strong>) based on the INEC 2027
+                General Election schedule.
+            </p>
+
+            <div class="phase-tabs" role="tablist" aria-label="Election phase">
+                <button type="button" class="phase-btn active" data-phase="presidential">
+                    Presidential &amp; National Assembly &bull; Jan 16, 2027
+                </button>
+                <button type="button" class="phase-btn" data-phase="governorship">
+                    Governorship &amp; State Assembly &bull; Feb 6, 2027
+                </button>
+            </div>
+        </header>
+
+        <!-- Countdown Display -->
+        <section class="countdown-panel" aria-live="polite">
+            <div class="target-info">
+                <h2 id="phaseTitle">Presidential &amp; National Assembly Elections</h2>
+                <p id="phaseDate">Saturday, January 16, 2027 &bull; Polls Open 8:30 AM WAT</p>
+            </div>
+
+            <div class="countdown-grid">
+                <div class="time-box">
+                    <span class="time-value" id="days">00</span>
+                    <span class="time-label">Days</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-value" id="hours">00</span>
+                    <span class="time-label">Hours</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-value" id="minutes">00</span>
+                    <span class="time-label">Minutes</span>
+                </div>
+                <div class="time-box">
+                    <span class="time-value" id="seconds">00</span>
+                    <span class="time-label">Seconds</span>
+                </div>
+            </div>
+
+            <p class="status-banner" id="electionStatus">Counting down to Election Day...</p>
+        </section>
+
+        <!-- Election Schedule & Voter Readiness -->
+        <section class="info-grid">
+            <article class="card">
+                <h3>2027 Election Schedule</h3>
+                <ul class="schedule-list">
+                    <li>
+                        <strong>Jan 16, 2027</strong>
+                        <span>Presidential &amp; National Assembly Elections</span>
+                    </li>
+                    <li>
+                        <strong>Feb 6, 2027</strong>
+                        <span>Governorship &amp; State Houses of Assembly</span>
+                    </li>
+                    <li>
+                        <strong>8:30 AM – 2:30 PM</strong>
+                        <span>Official Voting &amp; Accreditation Window (WAT)</span>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="card">
+                <div class="card-head">
+                    <h3>Voter Readiness Checklist</h3>
+                    <span class="checklist-score" id="checklistScore">0 / 4 Ready</span>
+                </div>
+                <div class="checklist" id="voterChecklist">
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>Confirm Permanent Voter's Card (PVC) is ready</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>Verify your assigned Polling Unit details</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>Review candidates and manifestos</span>
+                    </label>
+                    <label class="check-item">
+                        <input type="checkbox">
+                        <span>Plan early arrival before 8:30 AM WAT</span>
+                    </label>
+                </div>
+            </article>
+        </section>
+
+        <footer class="timer-footer">
+            <p>Built by Ozioma Salome &bull; SaloTechs.dev &bull; 2027 Nigeria Election Timer</p>
+        </footer>
+    </main>
+
+    <script>
+        const PHASES = {
+            presidential: {
+                title: 'Presidential & National Assembly Elections',
+                dateLabel: 'Saturday, January 16, 2027 • Polls Open 8:30 AM WAT',
+                target: new Date('2027-01-16T08:30:00+01:00').getTime()
+            },
+            governorship: {
+                title: 'Governorship & State Houses of Assembly Elections',
+                dateLabel: 'Saturday, February 6, 2027 • Polls Open 8:30 AM WAT',
+                target: new Date('2027-02-06T08:30:00+01:00').getTime()
+            }
+        };
+
+        let currentPhase = 'presidential';
+
+        const daysEl = document.getElementById('days');
+        const hoursEl = document.getElementById('hours');
+        const minutesEl = document.getElementById('minutes');
+        const secondsEl = document.getElementById('seconds');
+        const phaseTitleEl = document.getElementById('phaseTitle');
+        const phaseDateEl = document.getElementById('phaseDate');
+        const statusEl = document.getElementById('electionStatus');
+        const watClockEl = document.getElementById('watClock');
+
+        function pad(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function updateClockAndCountdown() {
+            const now = Date.now();
+
+            // Display current WAT (UTC+1) time
+            const watFormatter = new Intl.DateTimeFormat('en-NG', {
+                timeZone: 'Africa/Lagos',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            });
+            watClockEl.textContent = `${watFormatter.format(now)} WAT`;
+
+            const phase = PHASES[currentPhase];
+            const diff = phase.target - now;
+
+            if (diff <= 0) {
+                daysEl.textContent = '00';
+                hoursEl.textContent = '00';
+                minutesEl.textContent = '00';
+                secondsEl.textContent = '00';
+                statusEl.textContent = 'Polls are open / Election Day has arrived!';
+                return;
+            }
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            daysEl.textContent = pad(days);
+            hoursEl.textContent = pad(hours);
+            minutesEl.textContent = pad(minutes);
+            secondsEl.textContent = pad(seconds);
+            statusEl.textContent = `${days} day${days === 1 ? '' : 's'} remaining until polls open`;
+        }
+
+        document.querySelectorAll('.phase-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.phase-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                currentPhase = btn.dataset.phase;
+                phaseTitleEl.textContent = PHASES[currentPhase].title;
+                phaseDateEl.textContent = PHASES[currentPhase].dateLabel;
+                updateClockAndCountdown();
+            });
+        });
+
+        const checkboxes = document.querySelectorAll('#voterChecklist input[type="checkbox"]');
+        const checklistScore = document.getElementById('checklistScore');
+
+        function updateChecklist() {
+            const checked = Array.from(checkboxes).filter((c) => c.checked).length;
+            checklistScore.textContent = `${checked} / ${checkboxes.length} Ready`;
+        }
+        checkboxes.forEach((c) => c.addEventListener('change', updateChecklist));
+
+        updateClockAndCountdown();
+        setInterval(updateClockAndCountdown, 1000);
+    </script>
+</body>
+</html>

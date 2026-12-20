@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#050f0a"/>
+  <rect x="80" y="45" width="640" height="360" rx="18" fill="#0b1912" stroke="#34d399" stroke-opacity="0.4" stroke-width="2"/>
+  <rect x="80" y="45" width="213" height="8" fill="#008751"/>
+  <rect x="293" y="45" width="214" height="8" fill="#ffffff"/>
+  <rect x="507" y="45" width="213" height="8" fill="#008751"/>
+  <text x="400" y="100" fill="#f8fafc" font-family="sans-serif" font-size="22" font-weight="800" text-anchor="middle">2027 NIGERIA ELECTION TIMER</text>
+  <text x="400" y="128" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="600" text-anchor="middle">Presidential: Jan 16, 2027 • Governorship: Feb 6, 2027 (WAT)</text>
+  <!-- 4 Countdown Boxes -->
+  <g fill="#11261c" stroke="#34d399" stroke-opacity="0.35">
+    <rect x="115" y="165" width="125" height="125" rx="14"/>
+    <rect x="260" y="165" width="125" height="125" rx="14"/>
+    <rect x="405" y="165" width="125" height="125" rx="14"/>
+    <rect x="550" y="165" width="125" height="125" rx="14"/>
+  </g>
+  <g fill="#ffffff" font-family="monospace" font-size="38" font-weight="700" text-anchor="middle">
+    <text x="177" y="232">27</text>
+    <text x="322" y="232">00</text>
+    <text x="467" y="232">00</text>
+    <text x="612" y="232">00</text>
+  </g>
+  <g fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700" text-anchor="middle">
+    <text x="177" y="264">DAYS</text>
+    <text x="322" y="264">HOURS</text>
+    <text x="467" y="264">MINUTES</text>
+    <text x="612" y="264">SECONDS</text>
+  </g>
+  <rect x="250" y="325" width="300" height="36" rx="18" fill="#008751" opacity="0.28" stroke="#34d399"/>
+  <text x="400" y="348" fill="#c7f814" font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle">Live Civic Countdown • Voter Checklist</text>
+</svg>
