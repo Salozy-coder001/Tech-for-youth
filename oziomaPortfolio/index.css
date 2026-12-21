@@ -269,7 +269,7 @@ a {
 /* ================= ABOUT ================= */
 .about-grid {
     display: grid;
-    grid-template-columns: 1fr 320px;
+    grid-template-columns: 320px 1fr;
     gap: 40px;
     align-items: center;
 }
