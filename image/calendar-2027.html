@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart 2027 Calendar — Eke, Orie, Afor, Nkwo &amp; Key Dates</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="calendar-2027.css">
+</head>
+<body>
+    <div class="smart-shell">
+        <!-- ================= HEADER ================= -->
+        <header class="smart-header">
+            <div class="header-main">
+                <div>
+                    <span class="badge">Smart 2027 Planner &bull; Igbo 4-Day Cycle</span>
+                    <h1>Smart 2027 Calendar</h1>
+                    <p class="subtitle">
+                        12-month 2027 calendar with <strong>Eke</strong>, <strong>Orie</strong>,
+                        <strong>Afor</strong>, and <strong>Nkwo</strong> market days, Nigerian &amp; election
+                        milestones, instant date lookup, and personal day notes.
+                    </p>
+                </div>
+
+                <div class="smart-lookup-card">
+                    <label for="dateLookup">Smart Date Lookup (2027)</label>
+                    <div class="lookup-row">
+                        <input type="date" id="dateLookup" min="2027-01-01" max="2027-12-31" value="2027-01-16">
+                        <select id="anchorSelect" aria-label="January 1 2027 Market Day">
+                            <option value="2" selected>Jan 1: Afor (Standard)</option>
+                            <option value="3">Jan 1: Nkwo (Alt.)</option>
+                        </select>
+                    </div>
+                    <p class="lookup-result" id="lookupResult"></p>
+                </div>
+            </div>
+
+            <div class="toolbar">
+                <div class="filter-pills" id="marketFilters">
+                    <button type="button" class="pill active" data-filter="all">All Days</button>
+                    <button type="button" class="pill eke" data-filter="Eke">Eke</button>
+                    <button type="button" class="pill orie" data-filter="Orie">Orie</button>
+                    <button type="button" class="pill afor" data-filter="Afor">Afor</button>
+                    <button type="button" class="pill nkwo" data-filter="Nkwo">Nkwo</button>
+                    <button type="button" class="pill holiday" data-filter="holiday">&#9733; Important Dates</button>
+                    <button type="button" class="pill notes" data-filter="notes">&#9998; My Notes</button>
+                </div>
+
+                <div class="month-controls">
+                    <select id="monthSelect" aria-label="Jump to month">
+                        <option value="all">All 12 Months</option>
+                    </select>
+                    <button type="button" id="toggleViewBtn" class="btn-outline">Focus Jan 2027</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ================= IMPORTANT DATES ================= -->
+        <section class="highlights-panel">
+            <div class="panel-head">
+                <h2>&#9733; 2027 Important Dates, Elections &amp; Holidays</h2>
+                <span class="hint">Click any milestone to inspect or focus its month</span>
+            </div>
+            <div class="highlights-grid" id="highlightsList"></div>
+        </section>
+
+        <!-- ================= 12-MONTH GRID ================= -->
+        <main class="months-grid" id="monthsGrid"></main>
+
+        <footer class="smart-footer">
+            <p>Smart 2027 Calendar &bull; Built by Ozioma Salome (SaloTechs.dev)</p>
+        </footer>
+    </div>
+
+    <!-- ================= DAY INSPECTOR MODAL ================= -->
+    <div class="modal-overlay" id="dayModal" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-top">
+                <div>
+                    <span class="modal-mkt" id="modalMarketBadge">Afor</span>
+                    <h3 id="modalDateTitle">January 16, 2027</h3>
+                    <p class="modal-sub" id="modalHolidayText"></p>
+                </div>
+                <button type="button" class="close-btn" id="closeModalBtn" aria-label="Close">&times;</button>
+            </div>
+            <form id="noteForm" class="note-form">
+                <label for="dayNoteInput">Personal Reminder / Note</label>
+                <textarea id="dayNoteInput" rows="3" placeholder="Add a reminder for this date (saved in your browser)..."></textarea>
+                <div class="modal-actions">
+                    <button type="button" id="deleteNoteBtn" class="btn-danger">Clear Note</button>
+                    <button type="submit" class="btn-save">Save Note</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const MONTHS = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+        ];
+        const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        const MARKET_DAYS = ['Eke', 'Orie', 'Afor', 'Nkwo'];
+        const STORAGE_KEY = 'salotechs_smart_2027_notes';
+
+        const IMPORTANT_2027 = {
+            '0-1': { title: "New Year's Day", tag: 'Public Holiday' },
+            '0-16': { title: 'Presidential & National Assembly Elections', tag: 'INEC Election' },
+            '1-6': { title: 'Governorship & State Assembly Elections', tag: 'INEC Election' },
+            '2-10': { title: 'Eid al-Fitr (Day 1, Expected)', tag: 'Public Holiday' },
+            '2-11': { title: 'Eid al-Fitr (Day 2, Expected)', tag: 'Public Holiday' },
+            '2-26': { title: 'Good Friday', tag: 'Public Holiday' },
+            '2-28': { title: 'Easter Sunday', tag: 'Observance' },
+            '2-29': { title: 'Easter Monday', tag: 'Public Holiday' },
+            '4-1': { title: "Workers' Day", tag: 'Public Holiday' },
+            '4-17': { title: 'Eid al-Adha (Day 1, Expected)', tag: 'Public Holiday' },
+            '4-18': { title: 'Eid al-Adha (Day 2, Expected)', tag: 'Public Holiday' },
+            '4-27': { title: "Children's Day", tag: 'Observance' },
+            '4-29': { title: 'Inauguration Day', tag: 'Civic Milestone' },
+            '5-12': { title: 'Democracy Day', tag: 'Public Holiday' },
+            '7-15': { title: 'Iri Ji (New Yam) Festival Season', tag: 'Cultural' },
+            '9-1': { title: 'Independence Day', tag: 'Public Holiday' },
+            '11-25': { title: 'Christmas Day', tag: 'Public Holiday' },
+            '11-26': { title: 'Boxing Day', tag: 'Public Holiday' }
+        };
+
+        let jan1Offset = 2; // 2027 starts on Afor (continuing from Jan 1 2026 = Orie)
+        let activeFilter = 'all';
+        let selectedMonth = 'all';
+        let activeModalKey = null;
+        let userNotes = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+
+        const monthsGrid = document.getElementById('monthsGrid');
+        const monthSelect = document.getElementById('monthSelect');
+        const highlightsList = document.getElementById('highlightsList');
+        const dateLookup = document.getElementById('dateLookup');
+        const lookupResult = document.getElementById('lookupResult');
+        const anchorSelect = document.getElementById('anchorSelect');
+        const toggleViewBtn = document.getElementById('toggleViewBtn');
+        const dayModal = document.getElementById('dayModal');
+        const modalMarketBadge = document.getElementById('modalMarketBadge');
+        const modalDateTitle = document.getElementById('modalDateTitle');
+        const modalHolidayText = document.getElementById('modalHolidayText');
+        const dayNoteInput = document.getElementById('dayNoteInput');
+
+        MONTHS.forEach((name, idx) => {
+            const opt = document.createElement('option');
+            opt.value = String(idx);
+            opt.textContent = `${name} 2027`;
+            monthSelect.appendChild(opt);
+        });
+
+        function getDayOfYear2027(mIdx, day) {
+            const start = new Date(2027, 0, 1);
+            const cur = new Date(2027, mIdx, day);
+            return Math.round((cur - start) / 86400000);
+        }
+
+        function getMarketDay(mIdx, day) {
+            const doy = getDayOfYear2027(mIdx, day);
+            return MARKET_DAYS[(doy + jan1Offset) % 4];
+        }
+
+        function updateLookup() {
+            const val = dateLookup.value;
+            if (!val) return;
+            const [y, m, d] = val.split('-').map(Number);
+            if (y !== 2027) return;
+            const mIdx = m - 1;
+            const mkt = getMarketDay(mIdx, d);
+            const weekday = new Date(2027, mIdx, d).toLocaleDateString('en-US', { weekday: 'long' });
+            const imp = IMPORTANT_2027[`${mIdx}-${d}`];
+            lookupResult.innerHTML = `
+                <strong>${weekday}, ${MONTHS[mIdx]} ${d}, 2027</strong> &bull;
+                Market Day: <span class="mkt-${mkt.toLowerCase()}">${mkt}</span>
+                ${imp ? `&bull; <span class="imp-inline">${imp.title}</span>` : ''}
+            `;
+        }
+
+        function renderHighlights() {
+            highlightsList.innerHTML = '';
+            Object.entries(IMPORTANT_2027).forEach(([key, info]) => {
+                const [mIdx, day] = key.split('-').map(Number);
+                const mkt = getMarketDay(mIdx, day);
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'highlight-chip';
+                btn.innerHTML = `
+                    <span class="h-date">${MONTHS[mIdx].slice(0, 3)} ${day}</span>
+                    <span class="h-title">${info.title}</span>
+                    <span class="h-mkt mkt-${mkt.toLowerCase()}">${mkt}</span>
+                `;
+                btn.addEventListener('click', () => {
+                    selectedMonth = String(mIdx);
+                    monthSelect.value = selectedMonth;
+                    renderCalendar();
+                    openDayModal(mIdx, day);
+                });
+                highlightsList.appendChild(btn);
+            });
+        }
+
+        function openDayModal(mIdx, day) {
+            const key = `${mIdx}-${day}`;
+            activeModalKey = key;
+            const mkt = getMarketDay(mIdx, day);
+            const imp = IMPORTANT_2027[key];
+            const weekday = new Date(2027, mIdx, day).toLocaleDateString('en-US', { weekday: 'long' });
+
+            modalMarketBadge.textContent = `${mkt} Market Day`;
+            modalMarketBadge.className = `modal-mkt mkt-bg-pill-${mkt.toLowerCase()}`;
+            modalDateTitle.textContent = `${weekday}, ${MONTHS[mIdx]} ${day}, 2027`;
+            modalHolidayText.textContent = imp ? `${imp.title} (${imp.tag})` : 'Standard Calendar Day';
+            dayNoteInput.value = userNotes[key] || '';
+
+            dayModal.classList.add('open');
+            dayModal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeDayModal() {
+            dayModal.classList.remove('open');
+            dayModal.setAttribute('aria-hidden', 'true');
+            activeModalKey = null;
+        }
+
+        function renderCalendar() {
+            monthsGrid.innerHTML = '';
+            const isSingle = selectedMonth !== 'all';
+            monthsGrid.classList.toggle('single-mode', isSingle);
+            toggleViewBtn.textContent = isSingle ? 'Show All 12 Months' : 'Focus Jan 2027';
+
+            const indices = isSingle ? [Number(selectedMonth)] : MONTHS.map((_, i) => i);
+
+            indices.forEach((mIdx) => {
+                const card = document.createElement('section');
+                card.className = 'month-card';
+
+                const daysInMonth = new Date(2027, mIdx + 1, 0).getDate();
+                const firstDay = new Date(2027, mIdx, 1).getDay();
+
+                const header = document.createElement('div');
+                header.className = 'month-header';
+                header.innerHTML = `
+                    <h3>${MONTHS[mIdx]} <span>2027</span></h3>
+                    <button type="button" class="focus-btn">${isSingle ? 'All Months' : 'Focus'}</button>
+                `;
+                header.querySelector('.focus-btn').addEventListener('click', () => {
+                    selectedMonth = isSingle ? 'all' : String(mIdx);
+                    monthSelect.value = selectedMonth;
+                    renderCalendar();
+                });
+                card.appendChild(header);
+
+                const daysWrap = document.createElement('div');
+                daysWrap.className = 'days-grid';
+
+                WEEKDAYS.forEach((w) => {
+                    const wh = document.createElement('div');
+                    wh.className = 'weekday';
+                    wh.textContent = w;
+                    daysWrap.appendChild(wh);
+                });
+
+                for (let i = 0; i < firstDay; i++) {
+                    const empty = document.createElement('div');
+                    empty.className = 'day-cell empty';
+                    daysWrap.appendChild(empty);
+                }
+
+                for (let d = 1; d <= daysInMonth; d++) {
+                    const key = `${mIdx}-${d}`;
+                    const mkt = getMarketDay(mIdx, d);
+                    const imp = IMPORTANT_2027[key];
+                    const hasNote = Boolean(userNotes[key]);
+
+                    const matches =
+                        activeFilter === 'all' ||
+                        (activeFilter === 'holiday' && Boolean(imp)) ||
+                        (activeFilter === 'notes' && hasNote) ||
+                        activeFilter === mkt;
+
+                    const cell = document.createElement('button');
+                    cell.type = 'button';
+                    cell.className = `day-cell ${imp ? 'is-holiday' : ''} ${hasNote ? 'has-note' : ''} ${matches ? '' : 'dimmed'}`;
+                    cell.title = `${MONTHS[mIdx]} ${d}, 2027 (${mkt})${imp ? ' — ' + imp.title : ''}`;
+                    cell.innerHTML = `
+                        <span class="day-num">${d}${imp ? ' ★' : ''}${hasNote ? ' •' : ''}</span>
+                        <span class="mkt-tag mkt-${mkt.toLowerCase()}">${mkt}</span>
+                        ${imp && isSingle ? `<span class="day-note-preview">${imp.title}</span>` : ''}
+                    `;
+                    cell.addEventListener('click', () => openDayModal(mIdx, d));
+                    daysWrap.appendChild(cell);
+                }
+
+                card.appendChild(daysWrap);
+                monthsGrid.appendChild(card);
+            });
+        }
+
+        document.getElementById('marketFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill');
+            if (!btn) return;
+            document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter;
+            renderCalendar();
+        });
+
+        monthSelect.addEventListener('change', (e) => {
+            selectedMonth = e.target.value;
+            renderCalendar();
+        });
+
+        toggleViewBtn.addEventListener('click', () => {
+            selectedMonth = selectedMonth === 'all' ? '0' : 'all';
+            monthSelect.value = selectedMonth;
+            renderCalendar();
+        });
+
+        anchorSelect.addEventListener('change', (e) => {
+            jan1Offset = Number(e.target.value);
+            updateLookup();
+            renderHighlights();
+            renderCalendar();
+        });
+
+        dateLookup.addEventListener('change', updateLookup);
+
+        document.getElementById('noteForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!activeModalKey) return;
+            const text = dayNoteInput.value.trim();
+            if (text) {
+                userNotes[activeModalKey] = text;
+            } else {
+                delete userNotes[activeModalKey];
+            }
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userNotes));
+            closeDayModal();
+            renderCalendar();
+        });
+
+        document.getElementById('deleteNoteBtn').addEventListener('click', () => {
+            if (!activeModalKey) return;
+            delete userNotes[activeModalKey];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(userNotes));
+            closeDayModal();
+            renderCalendar();
+        });
+
+        document.getElementById('closeModalBtn').addEventListener('click', closeDayModal);
+        dayModal.addEventListener('click', (e) => {
+            if (e.target === dayModal) closeDayModal();
+        });
+
+        updateLookup();
+        renderHighlights();
+        renderCalendar();
+    </script>
+</body>
+</html>
