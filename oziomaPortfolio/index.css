@@ -110,12 +110,26 @@ a {
 
 /* ================= HERO ================= */
 .sec2 {
-    min-height: 88vh;
+    min-height: 85vh;
+    max-width: 1280px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 60px 8%;
-    gap: 50px;
+    padding: 56px 5%;
+    gap: 48px;
+}
+
+.availability-pill {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #34d399;
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
 }
 
 .div1 {
@@ -228,13 +242,16 @@ a {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     display: block;
 }
 
 /* ================= SECTIONS ================= */
 .section {
-    padding: 72px 8%;
-    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 68px 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .section h2 {
@@ -399,8 +416,20 @@ a {
 
 .projects-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 24px;
+}
+
+@media (max-width: 1024px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .project-card {
