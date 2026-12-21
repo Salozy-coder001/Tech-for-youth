@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#070b14"/>
+  <rect x="70" y="38" width="660" height="374" rx="18" fill="#0f172a" stroke="#22d3ee" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="110" y="88" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800">LifeBridge <tspan fill="#22d3ee">AI</tspan></text>
+  <rect x="475" y="64" width="215" height="28" rx="14" fill="#c7f814" opacity="0.16" stroke="#c7f814"/>
+  <text x="582" y="82" fill="#c7f814" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">PERSONAL HEALTH TWIN</text>
+  <!-- CarePath Cards -->
+  <rect x="110" y="114" width="180" height="84" rx="12" fill="#17233b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="128" y="144" fill="#c7f814" font-family="sans-serif" font-size="12" font-weight="700">CarePath Plan</text>
+  <text x="128" y="168" fill="#cbd5e1" font-family="sans-serif" font-size="11">Heart • Cancer • Renal</text>
+
+  <rect x="308" y="114" width="180" height="84" rx="12" fill="#17233b" stroke="#34d399" stroke-opacity="0.35"/>
+  <text x="326" y="144" fill="#34d399" font-family="sans-serif" font-size="12" font-weight="700">3-Tier Triage</text>
+  <text x="326" y="168" fill="#cbd5e1" font-family="sans-serif" font-size="11">Routine • Review • Urgent</text>
+
+  <rect x="506" y="114" width="184" height="84" rx="12" fill="#17233b" stroke="#fbbf24" stroke-opacity="0.35"/>
+  <text x="524" y="144" fill="#fbbf24" font-family="sans-serif" font-size="12" font-weight="700">Evidence Radar</text>
+  <text x="524" y="168" fill="#cbd5e1" font-family="sans-serif" font-size="11">Clinician-Reviewed Updates</text>
+  <!-- 3 Outcomes Bar -->
+  <rect x="110" y="220" width="580" height="148" rx="14" fill="#111a2e" stroke="#334155"/>
+  <text x="135" y="252" fill="#22d3ee" font-family="sans-serif" font-size="13" font-weight="700">Compassionate 3-Outcome Tracker • EN / Igbo / Yoruba / Hausa / Pidgin</text>
+  <rect x="135" y="274" width="530" height="12" rx="6" fill="#1e293b"/>
+  <rect x="135" y="274" width="390" height="12" rx="6" fill="#22d3ee"/>
+  <rect x="135" y="304" width="530" height="12" rx="6" fill="#1e293b"/>
+  <rect x="135" y="304" width="430" height="12" rx="6" fill="#34d399"/>
+  <rect x="135" y="334" width="530" height="12" rx="6" fill="#1e293b"/>
+  <rect x="135" y="334" width="410" height="12" rx="6" fill="#c7f814"/>
+</svg>

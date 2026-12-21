@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeBridge AI — Serious-Illness Care &amp; Home Health Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="lifebridge-ai.css">
+</head>
+<body>
+    <div class="lb-shell">
+        <!-- Clinical Safety Banner -->
+        <div class="safety-banner" role="note">
+            <strong>Clinical Oversight &amp; Safety:</strong> LifeBridge AI organizes clinician-approved care plans
+            and verified education. It does not replace hospital treatment, prescribe medication, or make
+            unsupported life-expectancy predictions.
+        </div>
+
+        <!-- Header -->
+        <header class="lb-header">
+            <div>
+                <span class="badge">WHO-Aligned Palliative &amp; Chronic Care &bull; Africa-Ready</span>
+                <h1>LifeBridge <span class="accent">AI</span></h1>
+                <p id="taglineText" class="tagline">
+                    Your Health. Your Comfort. Your Care, Wherever You Are.
+                </p>
+            </div>
+
+            <div class="controls-wrap">
+                <label class="ctrl-box">
+                    <span>Language:</span>
+                    <select id="langSelect" aria-label="Select language">
+                        <option value="en" selected>English</option>
+                        <option value="ig">Igbo</option>
+                        <option value="yo">Yoruba</option>
+                        <option value="ha">Hausa</option>
+                        <option value="pcm">Pidgin</option>
+                    </select>
+                </label>
+                <label class="caregiver-toggle">
+                    <input type="checkbox" id="caregiverToggle">
+                    <span>Caregiver Mode</span>
+                </label>
+            </div>
+        </header>
+
+        <!-- Triage Alert Banner -->
+        <div class="triage-banner" id="triageBanner" role="status" aria-live="polite"></div>
+
+        <!-- Main Grid -->
+        <main class="lb-grid">
+            <!-- 1. AI Personal Health Twin & CarePath -->
+            <section class="card span-2">
+                <div class="card-head">
+                    <div>
+                        <h2 id="carepathHeading">AI Personal Health Twin &amp; CarePath</h2>
+                        <p class="muted">Select a condition to preview a clinician-approved daily CarePath</p>
+                    </div>
+                    <select id="conditionSelect" aria-label="Select serious illness condition">
+                        <option value="heart">Advanced Heart Failure</option>
+                        <option value="cancer">Advanced Cancer Care</option>
+                        <option value="kidney">Chronic Kidney Disease</option>
+                        <option value="copd">Advanced COPD / Respiratory</option>
+                    </select>
+                </div>
+
+                <div class="carepath-grid" id="carepathGrid"></div>
+            </section>
+
+            <!-- 2. Three-Outcome Compassionate Tracker -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="outcomesHeading">Compassionate Outcome Tracker</h2>
+                    <span class="tag">3 Dimensions</span>
+                </div>
+                <p class="muted-sm">
+                    Tracks progress respectfully—whether recovery, comfort, or better daily living.
+                </p>
+
+                <div class="outcomes-list">
+                    <div class="outcome-item">
+                        <div class="outcome-top">
+                            <span>Clinical Progress (Team-Assessed)</span>
+                            <strong id="valClinical">72%</strong>
+                        </div>
+                        <input type="range" id="inClinical" min="10" max="100" value="72">
+                    </div>
+
+                    <div class="outcome-item">
+                        <div class="outcome-top">
+                            <span>Symptom Relief (Pain &amp; Breath)</span>
+                            <strong id="valRelief">80%</strong>
+                        </div>
+                        <input type="range" id="inRelief" min="10" max="100" value="80">
+                    </div>
+
+                    <div class="outcome-item">
+                        <div class="outcome-top">
+                            <span>Quality of Life (Sleep &amp; Comfort)</span>
+                            <strong id="valQol">76%</strong>
+                        </div>
+                        <input type="range" id="inQol" min="10" max="100" value="76">
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. 3-Tier Symptom Triage -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="triageHeading">3-Tier Symptom Triage</h2>
+                    <span class="tag">Home-to-Hospital</span>
+                </div>
+                <form id="triageForm" class="triage-form">
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="painScore">Pain Level (1–10)</label>
+                            <input type="number" id="painScore" min="1" max="10" value="3" required>
+                        </div>
+                        <div class="field">
+                            <label for="breathScore">Breathlessness (1–10)</label>
+                            <input type="number" id="breathScore" min="1" max="10" value="2" required>
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="tempVal">Temperature (&deg;C)</label>
+                            <input type="number" id="tempVal" step="0.1" min="34" max="42" value="36.8" required>
+                        </div>
+                        <div class="field">
+                            <label for="needType">Care Situation</label>
+                            <select id="needType">
+                                <option value="routine">Routine Question</option>
+                                <option value="concern">New Symptom Concern</option>
+                                <option value="emergency">Severe / Sudden Crisis</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Run Triage &amp; Notify Care Team</button>
+                </form>
+
+                <div class="recent-box">
+                    <h3>Recent Triage Check-Ins</h3>
+                    <ul id="triageLog" class="log-list"></ul>
+                </div>
+            </section>
+
+            <!-- 4. Evidence-to-Patient Updates -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="evidenceHeading">Evidence-to-Patient Updates</h2>
+                    <span class="tag">Verified Sources</span>
+                </div>
+                <div class="evidence-list">
+                    <article class="evidence-item">
+                        <span class="ev-status reviewed">Clinician Reviewed</span>
+                        <h4>WHO Palliative Comfort Guidelines (2026)</h4>
+                        <p>Early home symptom check-ins reduce unnecessary hospital trips while improving sleep and comfort.</p>
+                    </article>
+                    <article class="evidence-item">
+                        <span class="ev-status pending">Pending Team Review</span>
+                        <h4>New Guideline Alert for Your Profile</h4>
+                        <p>A newly published guideline may be relevant to your treatment. Your healthcare team has been notified to review whether it applies to you.</p>
+                    </article>
+                </div>
+            </section>
+
+            <!-- 5. Caregiver, Nutrition & Spiritual Support -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="supportHeading">Nutrition, Caregiver &amp; Wellness</h2>
+                    <span class="tag" id="caregiverBadge">Patient View</span>
+                </div>
+                <div class="support-list">
+                    <div class="support-item">
+                        <strong>Local Nutrition Guidance</strong>
+                        <p>Low-sodium Nigerian meals: steamed fish &amp; vegetables, soft pap with protein, or beans tailored to your care plan.</p>
+                    </div>
+                    <div class="support-item">
+                        <strong>Emotional &amp; Spiritual Support</strong>
+                        <p>Guided breathing, calm reflection audio, and optional family or faith-community support check-ins.</p>
+                    </div>
+                    <div class="support-item" id="caregiverNoteBox">
+                        <strong>Caregiver Coordination</strong>
+                        <p>Enable <em>Caregiver Mode</em> above to view shared family reminders and emergency hospital contacts.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="lb-footer">
+            <p>LifeBridge AI &bull; Bridging Hospital Care and Healing at Home &bull; Designed by Ozioma Salome (SaloTechs.dev)</p>
+        </footer>
+    </div>
+
+    <script>
+        const LANG_COPY = {
+            en: {
+                tagline: 'Your Health. Your Comfort. Your Care, Wherever You Are.',
+                carepath: 'AI Personal Health Twin & CarePath',
+                outcomes: 'Compassionate Outcome Tracker',
+                triage: '3-Tier Symptom Triage',
+                evidence: 'Evidence-to-Patient Updates',
+                support: 'Nutrition, Caregiver & Wellness'
+            },
+            ig: {
+                tagline: 'Ahụike Gị. Nkasi Obi Gị. Nlekọta Gị, Ebe Ọ Bụla Ị Nọ.',
+                carepath: 'Njirimara Ahụike AI & CarePath',
+                outcomes: 'Nyocha Nkasi Obi & Ahụike',
+                triage: 'Nyocha Mgbaàmà Ụzọ Atọ',
+                evidence: 'Ozi Nnyocha Dọkịta Kwadoro',
+                support: 'Nri, Onye Nlekọta & Udo Obi'
+            },
+            yo: {
+                tagline: 'Ilera Rẹ. Itunu Rẹ. Itọju Rẹ, Nibikibi Ti O Wa.',
+                carepath: 'Profaili Ilera AI & CarePath',
+                outcomes: 'Atọpa Itunu & Ilera',
+                triage: 'Ayẹwo Aami Aisan Ipele Mẹta',
+                evidence: 'Awọn Imudojuiwọn Iṣoogun',
+                support: 'Ounjẹ, Olutọju & Atilẹyin Ọkàn'
+            },
+            ha: {
+                tagline: 'Lafiyarka. Jin Daɗinka. Kulawarka, A Duk Inda Kake.',
+                carepath: 'Bayanan Lafiya na AI & CarePath',
+                outcomes: 'Ma\'aunin Jin Daɗi da Lafiya',
+                triage: 'Binciken Alamun Gaggawa',
+                evidence: 'Sabbin Binciken Likitoci',
+                support: 'Abinci, Mai Kula da Tallafi'
+            },
+            pcm: {
+                tagline: 'Your Health. Your Comfort. Your Care, Anywhere You Dey.',
+                carepath: 'AI Health Twin & Daily CarePath',
+                outcomes: 'Comfort & Progress Tracker',
+                triage: '3-Step Symptom Check',
+                evidence: 'Doctor-Checked Health Updates',
+                support: 'Food, Caregiver & Mind Support'
+            }
+        };
+
+        const CAREPATHS = {
+            heart: [
+                { title: 'Medication Schedule', body: 'Morning & evening heart failure medications as prescribed by your cardiologist.' },
+                { title: 'Fluid & Salt Guidance', body: 'Track daily fluid intake and choose low-salt Nigerian meals (steamed fish & greens).' },
+                { title: 'Daily Weight Check', body: 'Record morning weight; report sudden +1.5 kg gain over 2 days to your care team.' },
+                { title: 'Telehealth Follow-Up', body: 'Video review scheduled Thursday at 10:00 AM WAT with Cardiology Nurse.' }
+            ],
+            cancer: [
+                { title: 'Treatment & Meds', body: 'Scheduled anti-nausea and pain-relief plan approved by your oncology team.' },
+                { title: 'Gentle Nutrition', body: 'Small, frequent protein-rich meals (pap + egg/fish, soft beans) to maintain strength.' },
+                { title: 'Fever Watch', body: 'Check temperature twice daily; report >= 38.0°C immediately to your oncology clinic.' },
+                { title: 'Comfort & Mobility', body: '10-minute gentle breathing or chair stretches on low-fatigue afternoons.' }
+            ],
+            kidney: [
+                { title: 'Renal Medication Plan', body: 'Blood pressure and kidney-protective schedule synced with your nephrology clinic.' },
+                { title: 'Renal-Friendly Meals', body: 'Controlled potassium/phosphorus Nigerian meal portions reviewed by your dietitian.' },
+                { title: 'Swelling & Output Check', body: 'Monitor ankle swelling, fatigue, and daily hydration targets.' },
+                { title: 'Dialysis / Lab Sync', body: 'Next lab review & remote consultation ready for Friday.' }
+            ],
+            copd: [
+                { title: 'Inhaler & Breathing Plan', body: 'Daily maintenance inhaler reminders plus pursed-lip breathing exercises.' },
+                { title: 'Air & Rest Environment', body: 'Keep sleeping space dust-free and smoke-free for easier nighttime breathing.' },
+                { title: 'Breathlessness Log', body: 'Track shortness of breath during daily dressing or short walks.' },
+                { title: 'Pulmonary Tele-Check', body: 'Remote respiratory nurse check-in available for nonurgent changes.' }
+            ]
+        };
+
+        const carepathGrid = document.getElementById('carepathGrid');
+        const conditionSelect = document.getElementById('conditionSelect');
+
+        function renderCarepath() {
+            const items = CAREPATHS[conditionSelect.value] || CAREPATHS.heart;
+            carepathGrid.innerHTML = items.map((item) => `
+                <article class="cp-card">
+                    <h4>${item.title}</h4>
+                    <p>${item.body}</p>
+                </article>
+            `).join('');
+        }
+        conditionSelect.addEventListener('change', renderCarepath);
+        renderCarepath();
+
+        // Language switcher
+        document.getElementById('langSelect').addEventListener('change', (e) => {
+            const c = LANG_COPY[e.target.value] || LANG_COPY.en;
+            document.getElementById('taglineText').textContent = c.tagline;
+            document.getElementById('carepathHeading').textContent = c.carepath;
+            document.getElementById('outcomesHeading').textContent = c.outcomes;
+            document.getElementById('triageHeading').textContent = c.triage;
+            document.getElementById('evidenceHeading').textContent = c.evidence;
+            document.getElementById('supportHeading').textContent = c.support;
+        });
+
+        // Caregiver mode
+        const caregiverToggle = document.getElementById('caregiverToggle');
+        const caregiverBadge = document.getElementById('caregiverBadge');
+        const caregiverNoteBox = document.getElementById('caregiverNoteBox');
+
+        caregiverToggle.addEventListener('change', () => {
+            const on = caregiverToggle.checked;
+            caregiverBadge.textContent = on ? 'Caregiver Active' : 'Patient View';
+            caregiverNoteBox.innerHTML = on
+                ? '<strong>Caregiver Collaboration Active</strong><p>Shared alerts enabled: Family caregiver &amp; primary hospital desk receive nonurgent and urgent check-in summaries.</p>'
+                : '<strong>Caregiver Coordination</strong><p>Enable <em>Caregiver Mode</em> above to view shared family reminders and emergency hospital contacts.</p>';
+        });
+
+        // Outcome sliders
+        [['inClinical', 'valClinical'], ['inRelief', 'valRelief'], ['inQol', 'valQol']].forEach(([inId, valId]) => {
+            const inp = document.getElementById(inId);
+            const out = document.getElementById(valId);
+            inp.addEventListener('input', () => { out.textContent = `${inp.value}%`; });
+        });
+
+        // 3-Tier Triage
+        const TRIAGE_KEY = 'lifebridge_triage_logs';
+        let triageLogs = JSON.parse(localStorage.getItem(TRIAGE_KEY) || '[]');
+        const triageBanner = document.getElementById('triageBanner');
+        const triageLog = document.getElementById('triageLog');
+
+        function renderTriageLogs() {
+            triageLog.innerHTML = triageLogs.length
+                ? triageLogs.slice(0, 3).map((l) => `<li><strong>${l.tier}</strong> (${l.time}) — Pain ${l.pain}/10, Breath ${l.breath}/10, ${l.temp}°C</li>`).join('')
+                : '<li class="muted-sm">No triage check-ins recorded yet.</li>';
+        }
+
+        document.getElementById('triageForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const pain = Number(document.getElementById('painScore').value);
+            const breath = Number(document.getElementById('breathScore').value);
+            const temp = parseFloat(document.getElementById('tempVal').value);
+            const need = document.getElementById('needType').value;
+
+            let tier = 'Routine Guidance';
+            let cls = 'tier-routine';
+            let msg = 'Routine Check-In: Recorded in your Personal Health Twin. Continue your approved CarePath and verified self-care guidance.';
+
+            if (need === 'emergency' || temp >= 38.0 || pain >= 8 || breath >= 8) {
+                tier = 'Potential Emergency';
+                cls = 'tier-emergency';
+                msg = 'Potential Medical Emergency: Seek immediate emergency care and alert your designated hospital emergency contact now.';
+            } else if (need === 'concern' || pain >= 5 || breath >= 5) {
+                tier = 'Nonurgent Clinician Review';
+                cls = 'tier-concern';
+                msg = 'Nonurgent Concern: Your symptom report has been queued for remote clinician review and telehealth follow-up.';
+            }
+
+            triageBanner.className = `triage-banner show ${cls}`;
+            triageBanner.textContent = msg;
+
+            triageLogs.unshift({
+                tier,
+                pain,
+                breath,
+                temp,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem(TRIAGE_KEY, JSON.stringify(triageLogs));
+            renderTriageLogs();
+        });
+
+        renderTriageLogs();
+    </script>
+</body>
+</html>
