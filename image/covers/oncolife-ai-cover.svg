@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#070d16"/>
+  <rect x="75" y="40" width="650" height="370" rx="18" fill="#0f172a" stroke="#2dd4bf" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="115" y="92" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800">OncoLife <tspan fill="#2dd4bf">AI</tspan></text>
+  <rect x="505" y="68" width="180" height="28" rx="14" fill="#34d399" opacity="0.16" stroke="#34d399"/>
+  <text x="595" y="86" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">● HOSPITAL SYNC ACTIVE</text>
+  <!-- Wellness Score Circle -->
+  <circle cx="195" cy="215" r="62" fill="#2dd4bf" opacity="0.1" stroke="#2dd4bf" stroke-width="6"/>
+  <text x="195" y="216" fill="#ffffff" font-family="sans-serif" font-size="30" font-weight="800" text-anchor="middle">78</text>
+  <text x="195" y="238" fill="#cbd5e1" font-family="sans-serif" font-size="11" text-anchor="middle">WELLNESS SCORE</text>
+  <!-- Feature Cards -->
+  <rect x="295" y="145" width="185" height="90" rx="12" fill="#17233b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="315" y="175" fill="#2dd4bf" font-family="sans-serif" font-size="13" font-weight="700">Symptom Tracker</text>
+  <text x="315" y="200" fill="#cbd5e1" font-family="sans-serif" font-size="11">Temp • Pain • Urgent Alert</text>
+
+  <rect x="498" y="145" width="185" height="90" rx="12" fill="#17233b" stroke="#22d3ee" stroke-opacity="0.35"/>
+  <text x="518" y="175" fill="#2dd4bf" font-family="sans-serif" font-size="13" font-weight="700">Nigerian Nutrition</text>
+  <text x="518" y="200" fill="#cbd5e1" font-family="sans-serif" font-size="11">Beans • Fish • Pap • Yam</text>
+
+  <rect x="295" y="255" width="388" height="72" rx="12" fill="#17233b" stroke="#34d399" stroke-opacity="0.35"/>
+  <text x="315" y="286" fill="#34d399" font-family="sans-serif" font-size="13" font-weight="700">EN • Igbo • Yoruba • Hausa</text>
+  <text x="315" y="308" fill="#cbd5e1" font-family="sans-serif" font-size="11">Exercise Coach • Medication Reminders • AI Care Q&amp;A</text>
+</svg>

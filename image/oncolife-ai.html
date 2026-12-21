@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoLife AI — Smart Cancer Care Companion (MVP)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="oncolife-ai.css">
+</head>
+<body>
+    <div class="onco-shell">
+        <!-- Safety Notice -->
+        <div class="safety-bar" role="note">
+            <strong>Clinical Safety Notice:</strong> OncoLife AI is a wellness tracking and educational companion.
+            It does not diagnose cancer, prescribe medication, or replace your oncology care team.
+        </div>
+
+        <!-- Header -->
+        <header class="onco-header">
+            <div class="brand-block">
+                <span class="badge">HealthTech MVP &bull; Hospital-Connected Care</span>
+                <h1>OncoLife <span class="accent">AI</span></h1>
+                <p id="taglineText" class="tagline">
+                    Empowering Cancer Patients to Live Better, Heal Stronger, and Stay Connected.
+                </p>
+            </div>
+
+            <div class="header-controls">
+                <label class="lang-box">
+                    <span>Language:</span>
+                    <select id="langSelect" aria-label="Select language">
+                        <option value="en" selected>English</option>
+                        <option value="ig">Igbo</option>
+                        <option value="yo">Yoruba</option>
+                        <option value="ha">Hausa</option>
+                    </select>
+                </label>
+                <span class="hospital-pill">&#9679; Hospital Sync: Active</span>
+            </div>
+        </header>
+
+        <!-- Urgent Care Alert (Hidden until triggered) -->
+        <div class="urgent-alert" id="urgentAlert" role="alert">
+            <div>
+                <strong>Urgent Care Guidance:</strong> High temperature (&ge; 38.0&deg;C) or severe symptoms
+                detected. Fever during cancer treatment can require urgent medical review—please contact your
+                oncology team or nearest hospital immediately.
+            </div>
+            <button type="button" id="dismissAlertBtn" class="btn-sm">Acknowledge</button>
+        </div>
+
+        <!-- Main Grid -->
+        <main class="mvp-grid">
+            <!-- 1. Daily Wellness Score -->
+            <section class="card wellness-card">
+                <div class="card-head">
+                    <h2 id="wellnessHeading">Daily Wellness Score</h2>
+                    <span class="pill-tag">Wellness Indicator</span>
+                </div>
+                <div class="score-display">
+                    <div class="score-circle">
+                        <span id="wellnessScoreValue">78</span>
+                        <small>/ 100</small>
+                    </div>
+                    <div>
+                        <p id="wellnessLabel" class="score-status">Balanced &amp; Steady</p>
+                        <p class="muted-sm">Tracks daily well-being trends over time (not a medical severity score).</p>
+                    </div>
+                </div>
+
+                <div class="sliders">
+                    <label>Sleep Quality: <strong id="valSleep">8</strong>/10
+                        <input type="range" id="inSleep" min="1" max="10" value="8">
+                    </label>
+                    <label>Comfort (Low Pain): <strong id="valComfort">8</strong>/10
+                        <input type="range" id="inComfort" min="1" max="10" value="8">
+                    </label>
+                    <label>Appetite &amp; Hydration: <strong id="valAppetite">7</strong>/10
+                        <input type="range" id="inAppetite" min="1" max="10" value="7">
+                    </label>
+                    <label>Gentle Activity: <strong id="valActivity">7</strong>/10
+                        <input type="range" id="inActivity" min="1" max="10" value="7">
+                    </label>
+                    <label>Medication Adherence: <strong id="valMeds">9</strong>/10
+                        <input type="range" id="inMeds" min="1" max="10" value="9">
+                    </label>
+                </div>
+            </section>
+
+            <!-- 2. Smart Symptom Tracker -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="symptomHeading">Smart Symptom Tracker</h2>
+                    <span class="pill-tag">Remote Monitoring</span>
+                </div>
+                <form id="symptomForm" class="symptom-form">
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="tempInput">Temperature (&deg;C)</label>
+                            <input type="number" id="tempInput" step="0.1" min="34" max="42" value="36.8" required>
+                        </div>
+                        <div class="field">
+                            <label for="painInput">Pain Level (1–10)</label>
+                            <input type="number" id="painInput" min="1" max="10" value="3" required>
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="fatigueInput">Fatigue (1–10)</label>
+                            <input type="number" id="fatigueInput" min="1" max="10" value="4" required>
+                        </div>
+                        <div class="field">
+                            <label for="nauseaInput">Nausea</label>
+                            <select id="nauseaInput">
+                                <option value="None">None</option>
+                                <option value="Mild">Mild</option>
+                                <option value="Moderate">Moderate</option>
+                                <option value="Severe">Severe</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Log Symptom to Care Team</button>
+                </form>
+
+                <div class="log-box">
+                    <h3>Recent Hospital-Synced Logs</h3>
+                    <ul id="symptomLogList" class="log-list"></ul>
+                </div>
+            </section>
+
+            <!-- 3. Nigerian Nutrition Planner -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="nutritionHeading">Nigerian Nutrition Planner</h2>
+                    <span class="pill-tag">Dietitian-Guided</span>
+                </div>
+                <div class="filter-row" id="mealFilters">
+                    <button type="button" class="chip active" data-meal="all">All Meals</button>
+                    <button type="button" class="chip" data-meal="protein">High Protein</button>
+                    <button type="button" class="chip" data-meal="gentle">Gentle / Light</button>
+                </div>
+                <div id="mealList" class="item-list"></div>
+            </section>
+
+            <!-- 4. Gentle Exercise Coach -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="exerciseHeading">Gentle Exercise Coach</h2>
+                    <span class="pill-tag">Doctor-Approved</span>
+                </div>
+                <div class="filter-row" id="exerciseFilters">
+                    <button type="button" class="chip active" data-ex="all">All</button>
+                    <button type="button" class="chip" data-ex="low">Low Energy</button>
+                    <button type="button" class="chip" data-ex="moderate">Moderate</button>
+                </div>
+                <div id="exerciseList" class="item-list"></div>
+            </section>
+
+            <!-- 5. Medication Reminders -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="medsHeading">Medication &amp; Appointments</h2>
+                    <span class="pill-tag" id="medProgress">0 / 3 Taken</span>
+                </div>
+                <div id="medList" class="med-list"></div>
+                <form id="addMedForm" class="add-med-row">
+                    <input type="text" id="newMedInput" placeholder="Add medication or appointment..." required>
+                    <button type="submit" class="btn-outline">Add</button>
+                </form>
+            </section>
+
+            <!-- 6. AI Health Companion Q&A -->
+            <section class="card">
+                <div class="card-head">
+                    <h2>AI Health Assistant (Educational)</h2>
+                    <span class="pill-tag">Medically Reviewed</span>
+                </div>
+                <div class="qa-prompts">
+                    <button type="button" class="chip qa-btn" data-q="fatigue">Managing fatigue?</button>
+                    <button type="button" class="chip qa-btn" data-q="appetite">Low appetite tips?</button>
+                    <button type="button" class="chip qa-btn" data-q="fever">When to call my doctor?</button>
+                </div>
+                <div class="qa-answer" id="qaAnswer">
+                    Select a question above or type a care topic to view medically reviewed guidance.
+                </div>
+            </section>
+        </main>
+
+        <footer class="onco-footer">
+            <p>OncoLife AI MVP &bull; Designed by Ozioma Salome (SaloTechs.dev) &bull; Healthcare Companion Concept</p>
+        </footer>
+    </div>
+
+    <script>
+        const TRANSLATIONS = {
+            en: {
+                tagline: 'Empowering Cancer Patients to Live Better, Heal Stronger, and Stay Connected.',
+                wellness: 'Daily Wellness Score',
+                symptom: 'Smart Symptom Tracker',
+                nutrition: 'Nigerian Nutrition Planner',
+                exercise: 'Gentle Exercise Coach',
+                meds: 'Medication & Appointments'
+            },
+            ig: {
+                tagline: 'Inyere ndị ọrịa kansa aka ibi ndụ ka mma, gbakee ike, ma jikọọ na ndị dọkịta.',
+                wellness: 'Akara Ahụike Kwa Ụbọchị',
+                symptom: 'Nyocha Mgbaàmà Ahụike',
+                nutrition: 'Atụmatụ Nri Naịjirịa',
+                exercise: 'Onye Nduzi Mmụgharị Ahụ',
+                meds: 'Ọgwụ &amp; Nleta Ụlọ Ọgwụ'
+            },
+            yo: {
+                tagline: 'Iranlọwọ fun awọn alaisan alakan lati gbe igbesi aye to dara ati ki wọn wa ni asopọ.',
+                wellness: 'Iwọn Ilera Ojojúmọ́',
+                symptom: 'Atọpa Aami Aisan',
+                nutrition: 'Eto Ounjẹ Naijiria',
+                exercise: 'Olukọni Idaraya Rọrùn',
+                meds: 'Oògùn &amp; Ipade Dọkita'
+            },
+            ha: {
+                tagline: 'Taimakawa masu fama da cutar kansa su yi rayuwa mai kyau da samun kulawa.',
+                wellness: 'Makin Lafiya na Kullum',
+                symptom: 'Binciken Alamun Rashin Lafiya',
+                nutrition: 'Tsarin Abincin Najeriya',
+                exercise: 'Jagoran Motsa Jiki',
+                meds: 'Magunguna &amp; Alƙawarin Asibiti'
+            }
+        };
+
+        const MEALS = [
+            { title: 'Beans & Properly Cooked Fish', cat: 'protein', note: 'Rich in protein & iron for tissue recovery.' },
+            { title: 'Pap (Akamu) or Oats with Protein', cat: 'gentle', note: 'Easy to swallow and gentle during nausea.' },
+            { title: 'Rice with Soft Steamed Vegetables', cat: 'gentle', note: 'Balanced energy with vitamins and fiber.' },
+            { title: 'Boiled Yam with Fish & Garden Egg Sauce', cat: 'protein', note: 'Affordable local meal supporting calorie needs.' }
+        ];
+
+        const EXERCISES = [
+            { title: '10-Minute Gentle Walking', level: 'moderate', note: 'Helps ease fatigue and boost mood.' },
+            { title: 'Seated Chair-Based Movements', level: 'low', note: 'Safe upper-body mobility on low-energy days.' },
+            { title: 'Deep Breathing & Relaxation', level: 'low', note: 'Reduces anxiety and supports restful sleep.' },
+            { title: 'Light Guided Stretching', level: 'moderate', note: 'Improves flexibility with doctor approval.' }
+        ];
+
+        const QA_RESPONSES = {
+            fatigue: 'Short, doctor-approved walks, pacing daily tasks, hydration, and consistent sleep routines can help manage cancer-related fatigue.',
+            appetite: 'Try small, frequent nutrient-dense Nigerian meals like pap/oats with protein or soft beans & fish. Consult your dietitian for personalized plans.',
+            fever: 'A temperature of 38.0°C (100.4°F) or higher, chills, or sudden severe symptoms during treatment should be reported to your oncology team immediately.'
+        };
+
+        // Language switcher
+        document.getElementById('langSelect').addEventListener('change', (e) => {
+            const t = TRANSLATIONS[e.target.value] || TRANSLATIONS.en;
+            document.getElementById('taglineText').textContent = t.tagline;
+            document.getElementById('wellnessHeading').innerHTML = t.wellness;
+            document.getElementById('symptomHeading').innerHTML = t.symptom;
+            document.getElementById('nutritionHeading').innerHTML = t.nutrition;
+            document.getElementById('exerciseHeading').innerHTML = t.exercise;
+            document.getElementById('medsHeading').innerHTML = t.meds;
+        });
+
+        // Wellness Score
+        const sliderIds = ['inSleep', 'inComfort', 'inAppetite', 'inActivity', 'inMeds'];
+        const valIds = ['valSleep', 'valComfort', 'valAppetite', 'valActivity', 'valMeds'];
+
+        function updateWellness() {
+            let sum = 0;
+            sliderIds.forEach((id, i) => {
+                const v = Number(document.getElementById(id).value);
+                document.getElementById(valIds[i]).textContent = v;
+                sum += v;
+            });
+            const score = Math.round((sum / 50) * 100);
+            document.getElementById('wellnessScoreValue').textContent = score;
+            const label = score >= 80 ? 'Strong & Steady' : score >= 55 ? 'Balanced — Pace Yourself' : 'Low Energy — Rest & Inform Care Team';
+            document.getElementById('wellnessLabel').textContent = label;
+        }
+        sliderIds.forEach((id) => document.getElementById(id).addEventListener('input', updateWellness));
+        updateWellness();
+
+        // Symptom Tracker
+        const LOG_KEY = 'oncolife_symptom_logs';
+        let logs = JSON.parse(localStorage.getItem(LOG_KEY) || '[]');
+        const logList = document.getElementById('symptomLogList');
+        const urgentAlert = document.getElementById('urgentAlert');
+
+        function renderLogs() {
+            logList.innerHTML = logs.length
+                ? logs.slice(0, 4).map((l) => `<li><strong>${l.time}</strong> — Temp: ${l.temp}°C, Pain: ${l.pain}/10, Fatigue: ${l.fatigue}/10, Nausea: ${l.nausea}</li>`).join('')
+                : '<li class="muted-sm">No symptoms logged yet today.</li>';
+        }
+
+        document.getElementById('symptomForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const temp = parseFloat(document.getElementById('tempInput').value);
+            const pain = Number(document.getElementById('painInput').value);
+            const fatigue = Number(document.getElementById('fatigueInput').value);
+            const nausea = document.getElementById('nauseaInput').value;
+
+            if (temp >= 38.0 || pain >= 8 || nausea === 'Severe') {
+                urgentAlert.classList.add('show');
+            }
+
+            logs.unshift({
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                temp, pain, fatigue, nausea
+            });
+            localStorage.setItem(LOG_KEY, JSON.stringify(logs));
+            renderLogs();
+        });
+
+        document.getElementById('dismissAlertBtn').addEventListener('click', () => {
+            urgentAlert.classList.remove('show');
+        });
+        renderLogs();
+
+        // Meals & Exercises
+        function renderMeals(filter = 'all') {
+            const list = document.getElementById('mealList');
+            const items = filter === 'all' ? MEALS : MEALS.filter((m) => m.cat === filter);
+            list.innerHTML = items.map((m) => `<div class="mini-item"><strong>${m.title}</strong><p>${m.note}</p></div>`).join('');
+        }
+
+        function renderExercises(filter = 'all') {
+            const list = document.getElementById('exerciseList');
+            const items = filter === 'all' ? EXERCISES : EXERCISES.filter((ex) => ex.level === filter);
+            list.innerHTML = items.map((ex) => `<div class="mini-item"><strong>${ex.title}</strong><p>${ex.note}</p></div>`).join('');
+        }
+
+        document.getElementById('mealFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.chip');
+            if (!btn) return;
+            document.querySelectorAll('#mealFilters .chip').forEach((c) => c.classList.remove('active'));
+            btn.classList.add('active');
+            renderMeals(btn.dataset.meal);
+        });
+
+        document.getElementById('exerciseFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.chip');
+            if (!btn) return;
+            document.querySelectorAll('#exerciseFilters .chip').forEach((c) => c.classList.remove('active'));
+            btn.classList.add('active');
+            renderExercises(btn.dataset.ex);
+        });
+
+        renderMeals();
+        renderExercises();
+
+        // Medications
+        const MED_KEY = 'oncolife_meds';
+        let meds = JSON.parse(localStorage.getItem(MED_KEY) || JSON.stringify([
+            { text: 'Morning Prescribed Medication — 8:00 AM', done: false },
+            { text: 'Hydration & Nutrition Check — 1:00 PM', done: false },
+            { text: 'Oncology Follow-Up Appointment — Friday 10:00 AM', done: false }
+        ]));
+
+        function renderMeds() {
+            const wrap = document.getElementById('medList');
+            wrap.innerHTML = meds.map((m, idx) => `
+                <label class="med-item ${m.done ? 'done' : ''}">
+                    <input type="checkbox" data-idx="${idx}" ${m.done ? 'checked' : ''}>
+                    <span>${m.text}</span>
+                </label>
+            `).join('');
+            const doneCount = meds.filter((m) => m.done).length;
+            document.getElementById('medProgress').textContent = `${doneCount} / ${meds.length} Taken`;
+            localStorage.setItem(MED_KEY, JSON.stringify(meds));
+        }
+
+        document.getElementById('medList').addEventListener('change', (e) => {
+            const idx = e.target.dataset.idx;
+            if (idx === undefined) return;
+            meds[Number(idx)].done = e.target.checked;
+            renderMeds();
+        });
+
+        document.getElementById('addMedForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const val = document.getElementById('newMedInput').value.trim();
+            if (!val) return;
+            meds.push({ text: val, done: false });
+            document.getElementById('newMedInput').value = '';
+            renderMeds();
+        });
+        renderMeds();
+
+        // Q&A
+        document.querySelectorAll('.qa-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.getElementById('qaAnswer').textContent = QA_RESPONSES[btn.dataset.q] || '';
+            });
+        });
+    </script>
+</body>
+</html>
