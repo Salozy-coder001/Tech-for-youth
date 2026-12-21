@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentBridge — Smart Tech Talent &amp; Opportunity Matching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="talentbridge.css">
+</head>
+<body>
+    <div class="tb-shell">
+        <header class="tb-header">
+            <div>
+                <span class="badge">Career &amp; Hiring Platform &bull; Africa Tech</span>
+                <h1>Talent<span class="accent">Bridge</span></h1>
+                <p class="subtitle">
+                    Connecting emerging software developers with remote &amp; local tech teams through
+                    skill-based matching.
+                </p>
+            </div>
+            <div class="stats-pill">
+                <span id="appliedCount">0 Applied</span>
+                <span>&bull;</span>
+                <span id="savedCount">0 Saved</span>
+            </div>
+        </header>
+
+        <!-- Skill Matcher & Search -->
+        <section class="matcher-panel">
+            <div class="matcher-top">
+                <div class="search-wrap">
+                    <input type="search" id="jobSearch" placeholder="Search roles, companies, or skills (e.g. Flutter, Frontend, Enugu)..." aria-label="Search jobs">
+                </div>
+                <div class="role-filters" id="roleFilters">
+                    <button type="button" class="pill active" data-cat="all">All Roles</button>
+                    <button type="button" class="pill" data-cat="frontend">Frontend</button>
+                    <button type="button" class="pill" data-cat="mobile">Mobile</button>
+                    <button type="button" class="pill" data-cat="design">UI/UX</button>
+                </div>
+            </div>
+
+            <div class="my-skills-bar">
+                <span class="label">Your Active Skills (Click to toggle match %):</span>
+                <div class="skill-chips" id="mySkills">
+                    <button type="button" class="skill-chip active" data-skill="HTML5">HTML5</button>
+                    <button type="button" class="skill-chip active" data-skill="CSS3">CSS3</button>
+                    <button type="button" class="skill-chip active" data-skill="JavaScript">JavaScript</button>
+                    <button type="button" class="skill-chip active" data-skill="Flutter">Flutter</button>
+                    <button type="button" class="skill-chip" data-skill="React">React</button>
+                    <button type="button" class="skill-chip active" data-skill="Figma">Figma</button>
+                    <button type="button" class="skill-chip active" data-skill="Git">Git</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Jobs Grid -->
+        <main class="jobs-grid" id="jobsGrid"></main>
+
+        <footer class="tb-footer">
+            <p>TalentBridge App &bull; Built by Ozioma Salome (SaloTechs.dev)</p>
+        </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const JOBS = [
+            {
+                id: 'job-1',
+                title: 'Junior Frontend Developer',
+                company: 'PayWave Africa',
+                location: 'Remote (Nigeria)',
+                category: 'frontend',
+                salary: '₦280k – ₦420k / mo',
+                skills: ['HTML5', 'CSS3', 'JavaScript', 'Git']
+            },
+            {
+                id: 'job-2',
+                title: 'Flutter Mobile App Developer',
+                company: 'HealthSync NG',
+                location: 'Enugu / Hybrid',
+                category: 'mobile',
+                salary: '₦350k – ₦500k / mo',
+                skills: ['Flutter', 'Git', 'Figma']
+            },
+            {
+                id: 'job-3',
+                title: 'UI/UX & Web Designer',
+                company: 'CrestStudio Digital',
+                location: 'Remote',
+                category: 'design',
+                salary: '₦250k – ₦380k / mo',
+                skills: ['Figma', 'HTML5', 'CSS3']
+            },
+            {
+                id: 'job-4',
+                title: 'React & JavaScript Engineer',
+                company: 'NovaCommerce',
+                location: 'Lagos / Remote',
+                category: 'frontend',
+                salary: '₦400k – ₦600k / mo',
+                skills: ['React', 'JavaScript', 'CSS3', 'Git']
+            },
+            {
+                id: 'job-5',
+                title: 'Cross-Platform Junior Engineer',
+                company: 'EduBridge Tech',
+                location: 'Remote (Africa)',
+                category: 'mobile',
+                salary: '₦300k – ₦450k / mo',
+                skills: ['Flutter', 'JavaScript', 'Git']
+            },
+            {
+                id: 'job-6',
+                title: 'Frontend UI Implementation Intern',
+                company: 'Tech4Youth Labs',
+                location: 'Enugu, Nigeria',
+                category: 'frontend',
+                salary: 'Paid Internship',
+                skills: ['HTML5', 'CSS3', 'Figma', 'Git']
+            }
+        ];
+
+        const STATE_KEY = 'talentbridge_state';
+        let appState = JSON.parse(localStorage.getItem(STATE_KEY) || '{"applied":[],"saved":[]}');
+        let activeCat = 'all';
+        let mySkills = new Set(['HTML5', 'CSS3', 'JavaScript', 'Flutter', 'Figma', 'Git']);
+
+        const jobsGrid = document.getElementById('jobsGrid');
+        const jobSearch = document.getElementById('jobSearch');
+        const toast = document.getElementById('toast');
+
+        function showToast(msg) {
+            toast.textContent = msg;
+            toast.classList.add('show');
+            clearTimeout(toast._t);
+            toast._t = setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function calcMatch(jobSkills) {
+            const matched = jobSkills.filter((s) => mySkills.has(s)).length;
+            return Math.round((matched / jobSkills.length) * 100);
+        }
+
+        function renderJobs() {
+            const q = jobSearch.value.trim().toLowerCase();
+            const filtered = JOBS.filter((j) => {
+                const matchCat = activeCat === 'all' || j.category === activeCat;
+                const matchQ = !q || `${j.title} ${j.company} ${j.location} ${j.skills.join(' ')}`.toLowerCase().includes(q);
+                return matchCat && matchQ;
+            });
+
+            jobsGrid.innerHTML = filtered.map((j) => {
+                const pct = calcMatch(j.skills);
+                const isApplied = appState.applied.includes(j.id);
+                const isSaved = appState.saved.includes(j.id);
+                return `
+                    <article class="job-card">
+                        <div class="job-top">
+                            <div>
+                                <span class="company">${j.company} &bull; ${j.location}</span>
+                                <h3>${j.title}</h3>
+                            </div>
+                            <span class="match-badge ${pct >= 75 ? 'high' : ''}">${pct}% Match</span>
+                        </div>
+                        <p class="salary">${j.salary}</p>
+                        <div class="tags">
+                            ${j.skills.map((s) => `<span class="tag ${mySkills.has(s) ? 'matched' : ''}">${s}</span>`).join('')}
+                        </div>
+                        <div class="job-actions">
+                            <button type="button" class="btn-apply ${isApplied ? 'done' : ''}" data-apply="${j.id}">
+                                ${isApplied ? '✓ Applied' : 'Quick Apply'}
+                            </button>
+                            <button type="button" class="btn-save ${isSaved ? 'saved' : ''}" data-save="${j.id}">
+                                ${isSaved ? 'Saved' : 'Save'}
+                            </button>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            document.getElementById('appliedCount').textContent = `${appState.applied.length} Applied`;
+            document.getElementById('savedCount').textContent = `${appState.saved.length} Saved`;
+        }
+
+        document.getElementById('roleFilters').addEventListener('click', (e) => {
+            const btn = e.target.closest('.pill');
+            if (!btn) return;
+            document.querySelectorAll('.pill').forEach((p) => p.classList.remove('active'));
+            btn.classList.add('active');
+            activeCat = btn.dataset.cat;
+            renderJobs();
+        });
+
+        document.getElementById('mySkills').addEventListener('click', (e) => {
+            const chip = e.target.closest('.skill-chip');
+            if (!chip) return;
+            const s = chip.dataset.skill;
+            if (mySkills.has(s)) {
+                mySkills.delete(s);
+                chip.classList.remove('active');
+            } else {
+                mySkills.add(s);
+                chip.classList.add('active');
+            }
+            renderJobs();
+        });
+
+        jobsGrid.addEventListener('click', (e) => {
+            const applyBtn = e.target.closest('[data-apply]');
+            if (applyBtn) {
+                const id = applyBtn.dataset.apply;
+                if (!appState.applied.includes(id)) {
+                    appState.applied.push(id);
+                    showToast('Application submitted!');
+                } else {
+                    appState.applied = appState.applied.filter((x) => x !== id);
+                }
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+                renderJobs();
+            }
+
+            const saveBtn = e.target.closest('[data-save]');
+            if (saveBtn) {
+                const id = saveBtn.dataset.save;
+                if (!appState.saved.includes(id)) {
+                    appState.saved.push(id);
+                    showToast('Role saved to your shortlist.');
+                } else {
+                    appState.saved = appState.saved.filter((x) => x !== id);
+                }
+                localStorage.setItem(STATE_KEY, JSON.stringify(appState));
+                renderJobs();
+            }
+        });
+
+        jobSearch.addEventListener('input', renderJobs);
+        renderJobs();
+    </script>
+</body>
+</html>

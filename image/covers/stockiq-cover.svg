@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#070b14"/>
+  <rect x="70" y="38" width="660" height="374" rx="18" fill="#0f172a" stroke="#c7f814" stroke-opacity="0.45" stroke-width="2"/>
+  <text x="110" y="88" fill="#f8fafc" font-family="sans-serif" font-size="24" font-weight="800">Stock<tspan fill="#c7f814">IQ</tspan></text>
+  <rect x="495" y="64" width="195" height="28" rx="14" fill="#34d399" opacity="0.16" stroke="#34d399"/>
+  <text x="592" y="82" fill="#34d399" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle">INVENTORY INTELLIGENCE</text>
+  <g fill="#17233b" stroke="#22d3ee" stroke-opacity="0.3">
+    <rect x="110" y="118" width="180" height="78" rx="12"/>
+    <rect x="310" y="118" width="180" height="78" rx="12"/>
+    <rect x="510" y="118" width="180" height="78" rx="12" stroke="#fbbf24" stroke-opacity="0.5"/>
+  </g>
+  <text x="130" y="146" fill="#94a3b8" font-family="sans-serif" font-size="11">TOTAL SKUs</text>
+  <text x="130" y="176" fill="#22d3ee" font-family="monospace" font-size="24" font-weight="700">50+</text>
+  <text x="330" y="146" fill="#94a3b8" font-family="sans-serif" font-size="11">VALUATION</text>
+  <text x="330" y="176" fill="#c7f814" font-family="monospace" font-size="24" font-weight="700">₦2.1M</text>
+  <text x="530" y="146" fill="#94a3b8" font-family="sans-serif" font-size="11">LOW-STOCK ALERTS</text>
+  <text x="530" y="176" fill="#fbbf24" font-family="monospace" font-size="24" font-weight="700">2</text>
+  <rect x="110" y="216" width="580" height="156" rx="14" fill="#111a2e" stroke="#334155"/>
+  <text x="135" y="250" fill="#22d3ee" font-family="sans-serif" font-size="13" font-weight="700">Real-Time Stock Table • -1 Sell / +5 Restock • Low-Stock Filter</text>
+  <rect x="135" y="274" width="530" height="24" rx="6" fill="#17233b"/>
+  <rect x="135" y="308" width="530" height="24" rx="6" fill="#17233b"/>
+  <rect x="135" y="342" width="530" height="16" rx="6" fill="#34d399" opacity="0.25"/>
+</svg>

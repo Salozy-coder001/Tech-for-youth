@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockIQ — Smart Inventory &amp; Retail Intelligence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="stockiq.css">
+</head>
+<body>
+    <div class="sq-shell">
+        <header class="sq-header">
+            <div>
+                <span class="badge">Retail &amp; Inventory Intelligence</span>
+                <h1>Stock<span class="accent">IQ</span></h1>
+                <p class="subtitle">
+                    Real-time inventory tracking, low-stock alerts, and profit valuation for modern businesses.
+                </p>
+            </div>
+        </header>
+
+        <!-- KPI Row -->
+        <section class="kpi-row">
+            <article class="kpi-card">
+                <span>Total Products (SKUs)</span>
+                <strong id="kpiSkus">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span>Total Units in Stock</span>
+                <strong id="kpiUnits">0</strong>
+            </article>
+            <article class="kpi-card">
+                <span>Inventory Value</span>
+                <strong id="kpiValue">&#8358;0</strong>
+            </article>
+            <article class="kpi-card alert-kpi">
+                <span>Low-Stock Alerts (&le; 5)</span>
+                <strong id="kpiLow">0</strong>
+            </article>
+        </section>
+
+        <main class="sq-grid">
+            <!-- Add New Product -->
+            <section class="card">
+                <h2>Add Inventory Item</h2>
+                <form id="addForm" class="add-form">
+                    <div class="field">
+                        <label for="itemName">Product Name</label>
+                        <input type="text" id="itemName" placeholder="e.g. Wireless Mouse" required>
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="itemCat">Category</label>
+                            <select id="itemCat">
+                                <option value="Electronics">Electronics</option>
+                                <option value="Accessories">Accessories</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Apparel">Apparel</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="itemQty">Quantity</label>
+                            <input type="number" id="itemQty" min="0" value="10" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="itemPrice">Unit Price (&#8358;)</label>
+                        <input type="number" id="itemPrice" min="100" step="100" value="12500" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add to Inventory</button>
+                </form>
+            </section>
+
+            <!-- Inventory Table -->
+            <section class="card table-card">
+                <div class="table-top">
+                    <input type="search" id="stockSearch" placeholder="Search SKU, product, or category..." aria-label="Search inventory">
+                    <button type="button" id="lowStockToggle" class="btn-filter">Low-Stock Only</button>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Qty</th>
+                                <th>Unit Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+
+        <footer class="sq-footer">
+            <p>StockIQ App &bull; Built by Ozioma Salome (SaloTechs.dev)</p>
+        </footer>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'stockiq_inventory_v1';
+        const DEFAULT_ITEMS = [
+            { id: 1, name: 'HP EliteBook Laptop Stand', cat: 'Accessories', qty: 14, price: 18500 },
+            { id: 2, name: 'Logitech Wireless Mouse', cat: 'Electronics', qty: 4, price: 12000 },
+            { id: 3, name: 'USB-C Fast Charging Hub', cat: 'Electronics', qty: 22, price: 15000 },
+            { id: 4, name: 'Mechanical Keyboard RGB', cat: 'Electronics', qty: 3, price: 38000 },
+            { id: 5, name: '27-inch IPS Monitor', cat: 'Electronics', qty: 7, price: 195000 }
+        ];
+
+        let items = JSON.parse(localStorage.getItem(STORAGE_KEY) || JSON.stringify(DEFAULT_ITEMS));
+        let lowStockOnly = false;
+
+        const tbody = document.getElementById('stockTableBody');
+        const stockSearch = document.getElementById('stockSearch');
+        const lowStockToggle = document.getElementById('lowStockToggle');
+
+        function saveAndRender() {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+            render();
+        }
+
+        function render() {
+            const totalUnits = items.reduce((s, i) => s + i.qty, 0);
+            const totalVal = items.reduce((s, i) => s + (i.qty * i.price), 0);
+            const lowCount = items.filter((i) => i.qty <= 5).length;
+
+            document.getElementById('kpiSkus').textContent = items.length;
+            document.getElementById('kpiUnits').textContent = totalUnits;
+            document.getElementById('kpiValue').textContent = '₦' + totalVal.toLocaleString();
+            document.getElementById('kpiLow').textContent = lowCount;
+
+            const q = stockSearch.value.trim().toLowerCase();
+            const filtered = items.filter((i) => {
+                const matchLow = !lowStockOnly || i.qty <= 5;
+                const matchQ = !q || `${i.name} ${i.cat}`.toLowerCase().includes(q);
+                return matchLow && matchQ;
+            });
+
+            tbody.innerHTML = filtered.map((i) => {
+                const status = i.qty === 0 ? 'Out of Stock' : i.qty <= 5 ? 'Low Stock' : 'Healthy';
+                const statusCls = i.qty === 0 ? 'out' : i.qty <= 5 ? 'low' : 'ok';
+                return `
+                    <tr>
+                        <td><strong>${i.name}</strong></td>
+                        <td>${i.cat}</td>
+                        <td class="mono">${i.qty}</td>
+                        <td class="mono">₦${i.price.toLocaleString()}</td>
+                        <td><span class="status ${statusCls}">${status}</span></td>
+                        <td class="actions-cell">
+                            <button type="button" class="act-btn" data-sell="${i.id}" title="Sell 1">-1</button>
+                            <button type="button" class="act-btn plus" data-restock="${i.id}" title="Restock +5">+5</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        document.getElementById('addForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('itemName').value.trim();
+            const cat = document.getElementById('itemCat').value;
+            const qty = Number(document.getElementById('itemQty').value);
+            const price = Number(document.getElementById('itemPrice').value);
+            if (!name) return;
+            items.unshift({ id: Date.now(), name, cat, qty, price });
+            e.target.reset();
+            saveAndRender();
+        });
+
+        tbody.addEventListener('click', (e) => {
+            const sellBtn = e.target.closest('[data-sell]');
+            if (sellBtn) {
+                const item = items.find((x) => x.id === Number(sellBtn.dataset.sell));
+                if (item && item.qty > 0) item.qty -= 1;
+                saveAndRender();
+            }
+            const restockBtn = e.target.closest('[data-restock]');
+            if (restockBtn) {
+                const item = items.find((x) => x.id === Number(restockBtn.dataset.restock));
+                if (item) item.qty += 5;
+                saveAndRender();
+            }
+        });
+
+        lowStockToggle.addEventListener('click', () => {
+            lowStockOnly = !lowStockOnly;
+            lowStockToggle.classList.toggle('active', lowStockOnly);
+            render();
+        });
+
+        stockSearch.addEventListener('input', render);
+        render();
+    </script>
+</body>
+</html>
