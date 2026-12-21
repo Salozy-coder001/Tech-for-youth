@@ -269,9 +269,8 @@ a {
 /* ================= ABOUT ================= */
 .about-grid {
     display: grid;
-    grid-template-columns: 320px 1fr;
-    gap: 40px;
-    align-items: center;
+    grid-template-columns: 1fr;
+    max-width: 900px;
 }
 
 .about-img {
