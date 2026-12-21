@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LifeBridge AI — Serious-Illness Care &amp; Home Health Companion</title>
+    <title>LifeBridge AI — Diabetes, Liver &amp; Kidney Home Care Platform</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -14,14 +14,14 @@
         <!-- Clinical Safety Banner -->
         <div class="safety-banner" role="note">
             <strong>Clinical Oversight &amp; Safety:</strong> LifeBridge AI organizes clinician-approved care plans
-            and verified education. It does not replace hospital treatment, prescribe medication, or make
-            unsupported life-expectancy predictions.
+            for <strong>Diabetes, Liver, and Kidney</strong> conditions. It never replaces hospital treatment,
+            prescribes medication, or overrides your doctor.
         </div>
 
         <!-- Header -->
         <header class="lb-header">
             <div>
-                <span class="badge">WHO-Aligned Palliative &amp; Chronic Care &bull; Africa-Ready</span>
+                <span class="badge">Diabetes &bull; Liver &bull; Kidney &bull; Home-to-Hospital Care</span>
                 <h1>LifeBridge <span class="accent">AI</span></h1>
                 <p id="taglineText" class="tagline">
                     Your Health. Your Comfort. Your Care, Wherever You Are.
@@ -51,146 +51,139 @@
 
         <!-- Main Grid -->
         <main class="lb-grid">
-            <!-- 1. AI Personal Health Twin & CarePath -->
+            <!-- 1. AI Personal Health Twin & CarePath (ONLY Diabetes, Liver, Kidney) -->
             <section class="card span-2">
                 <div class="card-head">
                     <div>
                         <h2 id="carepathHeading">AI Personal Health Twin &amp; CarePath</h2>
-                        <p class="muted">Select a condition to preview a clinician-approved daily CarePath</p>
+                        <p class="muted">Focused CarePath for Diabetes, Liver Disease, and Kidney Disease</p>
                     </div>
-                    <select id="conditionSelect" aria-label="Select serious illness condition">
-                        <option value="heart">Advanced Heart Failure</option>
-                        <option value="cancer">Advanced Cancer Care</option>
-                        <option value="kidney">Chronic Kidney Disease</option>
-                        <option value="copd">Advanced COPD / Respiratory</option>
+                    <select id="conditionSelect" aria-label="Select condition">
+                        <option value="diabetes">Diabetes (Blood Sugar &amp; Metabolic Care)</option>
+                        <option value="liver">Liver Disease (Cirrhosis &amp; Hepatic Care)</option>
+                        <option value="kidney">Kidney Disease (Renal &amp; Fluid Care)</option>
                     </select>
                 </div>
 
                 <div class="carepath-grid" id="carepathGrid"></div>
             </section>
 
-            <!-- 2. Three-Outcome Compassionate Tracker -->
+            <!-- 2. UNIQUE FEATURE: Cross-Organ Medication & Food Guard -->
             <section class="card">
                 <div class="card-head">
-                    <h2 id="outcomesHeading">Compassionate Outcome Tracker</h2>
-                    <span class="tag">3 Dimensions</span>
+                    <h2 id="guardHeading">Cross-Organ Safety Guard</h2>
+                    <span class="tag unique">Unique Feature</span>
                 </div>
                 <p class="muted-sm">
-                    Tracks progress respectfully—whether recovery, comfort, or better daily living.
+                    Check how common drugs, herbs, or local foods affect your Kidneys, Liver, and Blood Sugar together.
                 </p>
 
+                <div class="field">
+                    <label for="guardSelect">Select Item to Check</label>
+                    <select id="guardSelect">
+                        <option value="nsaid">Over-the-Counter Painkiller (Ibuprofen / Diclofenac)</option>
+                        <option value="herbs">Unverified Herbal Concoction (Agbo / Bitters)</option>
+                        <option value="maggi">High-Salt Seasoning Cubes &amp; Salted Fish</option>
+                        <option value="soda">Sugary Drinks / Sweetened Malt</option>
+                        <option value="potassium">High-Potassium Load (Excess Banana / Orange Juice)</option>
+                    </select>
+                </div>
+
+                <div class="guard-result" id="guardResult"></div>
+            </section>
+
+            <!-- 3. UNIQUE FEATURE: Sugar, Swelling & Fluid Balance Radar -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="radarHeading">Sugar, Swelling &amp; Fluid Radar</h2>
+                    <span class="tag unique">Early Warning</span>
+                </div>
+                <form id="radarForm" class="triage-form">
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="sugarVal">Blood Sugar (mg/dL)</label>
+                            <input type="number" id="sugarVal" min="30" max="600" value="118" required>
+                        </div>
+                        <div class="field">
+                            <label for="swellingVal">Ankle / Belly Swelling</label>
+                            <select id="swellingVal">
+                                <option value="None">None</option>
+                                <option value="Mild">Mild</option>
+                                <option value="Noticeable">Noticeable / Increasing</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row-2">
+                        <div class="field">
+                            <label for="fluidIn">Fluid Intake (Liters)</label>
+                            <input type="number" id="fluidIn" step="0.1" min="0" max="6" value="1.5" required>
+                        </div>
+                        <div class="field">
+                            <label for="painScore">Pain / Fatigue (1–10)</label>
+                            <input type="number" id="painScore" min="1" max="10" value="3" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-primary">Analyze &amp; Log Check-In</button>
+                </form>
+
+                <div class="recent-box">
+                    <h3>Recent Organ Radar Logs</h3>
+                    <ul id="radarLog" class="log-list"></ul>
+                </div>
+            </section>
+
+            <!-- 4. UNIQUE FEATURE: Offline 1-Tap SMS Care Card -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="smsHeading">Offline 1-Tap SMS Care Card</h2>
+                    <span class="tag unique">Low-Bandwidth</span>
+                </div>
+                <p class="muted-sm">
+                    No stable internet? Generate a compressed health summary to text via SMS or WhatsApp to your doctor or caregiver.
+                </p>
+                <div class="sms-preview" id="smsPreview"></div>
+                <button type="button" id="copySmsBtn" class="btn-outline">Copy SMS Summary</button>
+                <span class="copy-status" id="copyStatus"></span>
+            </section>
+
+            <!-- 5. Compassionate 3-Outcome & Caregiver Hub -->
+            <section class="card">
+                <div class="card-head">
+                    <h2 id="outcomesHeading">3-Outcome &amp; Caregiver Hub</h2>
+                    <span class="tag" id="caregiverBadge">Patient View</span>
+                </div>
                 <div class="outcomes-list">
                     <div class="outcome-item">
                         <div class="outcome-top">
                             <span>Clinical Progress (Team-Assessed)</span>
-                            <strong id="valClinical">72%</strong>
+                            <strong id="valClinical">74%</strong>
                         </div>
-                        <input type="range" id="inClinical" min="10" max="100" value="72">
+                        <input type="range" id="inClinical" min="10" max="100" value="74">
                     </div>
-
                     <div class="outcome-item">
                         <div class="outcome-top">
-                            <span>Symptom Relief (Pain &amp; Breath)</span>
+                            <span>Symptom &amp; Swelling Relief</span>
                             <strong id="valRelief">80%</strong>
                         </div>
                         <input type="range" id="inRelief" min="10" max="100" value="80">
                     </div>
-
                     <div class="outcome-item">
                         <div class="outcome-top">
-                            <span>Quality of Life (Sleep &amp; Comfort)</span>
-                            <strong id="valQol">76%</strong>
+                            <span>Quality of Life &amp; Sleep</span>
+                            <strong id="valQol">78%</strong>
                         </div>
-                        <input type="range" id="inQol" min="10" max="100" value="76">
+                        <input type="range" id="inQol" min="10" max="100" value="78">
                     </div>
                 </div>
-            </section>
-
-            <!-- 3. 3-Tier Symptom Triage -->
-            <section class="card">
-                <div class="card-head">
-                    <h2 id="triageHeading">3-Tier Symptom Triage</h2>
-                    <span class="tag">Home-to-Hospital</span>
-                </div>
-                <form id="triageForm" class="triage-form">
-                    <div class="row-2">
-                        <div class="field">
-                            <label for="painScore">Pain Level (1–10)</label>
-                            <input type="number" id="painScore" min="1" max="10" value="3" required>
-                        </div>
-                        <div class="field">
-                            <label for="breathScore">Breathlessness (1–10)</label>
-                            <input type="number" id="breathScore" min="1" max="10" value="2" required>
-                        </div>
-                    </div>
-                    <div class="row-2">
-                        <div class="field">
-                            <label for="tempVal">Temperature (&deg;C)</label>
-                            <input type="number" id="tempVal" step="0.1" min="34" max="42" value="36.8" required>
-                        </div>
-                        <div class="field">
-                            <label for="needType">Care Situation</label>
-                            <select id="needType">
-                                <option value="routine">Routine Question</option>
-                                <option value="concern">New Symptom Concern</option>
-                                <option value="emergency">Severe / Sudden Crisis</option>
-                            </select>
-                        </div>
-                    </div>
-                    <button type="submit" class="btn-primary">Run Triage &amp; Notify Care Team</button>
-                </form>
-
-                <div class="recent-box">
-                    <h3>Recent Triage Check-Ins</h3>
-                    <ul id="triageLog" class="log-list"></ul>
-                </div>
-            </section>
-
-            <!-- 4. Evidence-to-Patient Updates -->
-            <section class="card">
-                <div class="card-head">
-                    <h2 id="evidenceHeading">Evidence-to-Patient Updates</h2>
-                    <span class="tag">Verified Sources</span>
-                </div>
-                <div class="evidence-list">
-                    <article class="evidence-item">
-                        <span class="ev-status reviewed">Clinician Reviewed</span>
-                        <h4>WHO Palliative Comfort Guidelines (2026)</h4>
-                        <p>Early home symptom check-ins reduce unnecessary hospital trips while improving sleep and comfort.</p>
-                    </article>
-                    <article class="evidence-item">
-                        <span class="ev-status pending">Pending Team Review</span>
-                        <h4>New Guideline Alert for Your Profile</h4>
-                        <p>A newly published guideline may be relevant to your treatment. Your healthcare team has been notified to review whether it applies to you.</p>
-                    </article>
-                </div>
-            </section>
-
-            <!-- 5. Caregiver, Nutrition & Spiritual Support -->
-            <section class="card">
-                <div class="card-head">
-                    <h2 id="supportHeading">Nutrition, Caregiver &amp; Wellness</h2>
-                    <span class="tag" id="caregiverBadge">Patient View</span>
-                </div>
-                <div class="support-list">
-                    <div class="support-item">
-                        <strong>Local Nutrition Guidance</strong>
-                        <p>Low-sodium Nigerian meals: steamed fish &amp; vegetables, soft pap with protein, or beans tailored to your care plan.</p>
-                    </div>
-                    <div class="support-item">
-                        <strong>Emotional &amp; Spiritual Support</strong>
-                        <p>Guided breathing, calm reflection audio, and optional family or faith-community support check-ins.</p>
-                    </div>
-                    <div class="support-item" id="caregiverNoteBox">
-                        <strong>Caregiver Coordination</strong>
-                        <p>Enable <em>Caregiver Mode</em> above to view shared family reminders and emergency hospital contacts.</p>
-                    </div>
+                <div class="support-item" id="caregiverNoteBox">
+                    <strong>Caregiver Coordination</strong>
+                    <p>Enable <em>Caregiver Mode</em> above to share daily sugar, fluid, and medication summaries with family.</p>
                 </div>
             </section>
         </main>
 
         <footer class="lb-footer">
-            <p>LifeBridge AI &bull; Bridging Hospital Care and Healing at Home &bull; Designed by Ozioma Salome (SaloTechs.dev)</p>
+            <p>LifeBridge AI &bull; Diabetes, Liver &amp; Kidney Home Care &bull; Designed by Ozioma Salome (SaloTechs.dev)</p>
         </footer>
     </div>
 
@@ -199,166 +192,211 @@
             en: {
                 tagline: 'Your Health. Your Comfort. Your Care, Wherever You Are.',
                 carepath: 'AI Personal Health Twin & CarePath',
-                outcomes: 'Compassionate Outcome Tracker',
-                triage: '3-Tier Symptom Triage',
-                evidence: 'Evidence-to-Patient Updates',
-                support: 'Nutrition, Caregiver & Wellness'
+                guard: 'Cross-Organ Safety Guard',
+                radar: 'Sugar, Swelling & Fluid Radar',
+                sms: 'Offline 1-Tap SMS Care Card',
+                outcomes: '3-Outcome & Caregiver Hub'
             },
             ig: {
                 tagline: 'Ahụike Gị. Nkasi Obi Gị. Nlekọta Gị, Ebe Ọ Bụla Ị Nọ.',
                 carepath: 'Njirimara Ahụike AI & CarePath',
-                outcomes: 'Nyocha Nkasi Obi & Ahụike',
-                triage: 'Nyocha Mgbaàmà Ụzọ Atọ',
-                evidence: 'Ozi Nnyocha Dọkịta Kwadoro',
-                support: 'Nri, Onye Nlekọta & Udo Obi'
+                guard: 'Nchedo Akụrụ, Imeju & Shuga',
+                radar: 'Nyocha Shuga, Mmiri & Ọzịza',
+                sms: 'Kaadị Ozi SMS Enweghị Ịntanetị',
+                outcomes: 'Nyocha Ahụike & Onye Nlekọta'
             },
             yo: {
                 tagline: 'Ilera Rẹ. Itunu Rẹ. Itọju Rẹ, Nibikibi Ti O Wa.',
                 carepath: 'Profaili Ilera AI & CarePath',
-                outcomes: 'Atọpa Itunu & Ilera',
-                triage: 'Ayẹwo Aami Aisan Ipele Mẹta',
-                evidence: 'Awọn Imudojuiwọn Iṣoogun',
-                support: 'Ounjẹ, Olutọju & Atilẹyin Ọkàn'
+                guard: 'Olugbeja Kidinrin, Ẹdọ & Suga',
+                radar: 'Atọpa Suga, Wiwu & Omi Ara',
+                sms: 'Kaadi SMS Laisi Intanẹẹti',
+                outcomes: 'Ilọsiwaju & Olutọju'
             },
             ha: {
                 tagline: 'Lafiyarka. Jin Daɗinka. Kulawarka, A Duk Inda Kake.',
                 carepath: 'Bayanan Lafiya na AI & CarePath',
-                outcomes: 'Ma\'aunin Jin Daɗi da Lafiya',
-                triage: 'Binciken Alamun Gaggawa',
-                evidence: 'Sabbin Binciken Likitoci',
-                support: 'Abinci, Mai Kula da Tallafi'
+                guard: 'Kariyar Koda, Hanta da Sukari',
+                radar: 'Binciken Sukari, Kumburi da Ruwa',
+                sms: 'Katin SMS Ba Tare da Intanet Ba',
+                outcomes: 'Ma\'aunin Lafiya da Mai Kula'
             },
             pcm: {
                 tagline: 'Your Health. Your Comfort. Your Care, Anywhere You Dey.',
                 carepath: 'AI Health Twin & Daily CarePath',
-                outcomes: 'Comfort & Progress Tracker',
-                triage: '3-Step Symptom Check',
-                evidence: 'Doctor-Checked Health Updates',
-                support: 'Food, Caregiver & Mind Support'
+                guard: 'Kidney, Liver & Sugar Safety Checker',
+                radar: 'Sugar, Swelling & Water Radar',
+                sms: 'Offline 1-Tap SMS Care Card',
+                outcomes: 'Progress & Caregiver Hub'
             }
         };
 
         const CAREPATHS = {
-            heart: [
-                { title: 'Medication Schedule', body: 'Morning & evening heart failure medications as prescribed by your cardiologist.' },
-                { title: 'Fluid & Salt Guidance', body: 'Track daily fluid intake and choose low-salt Nigerian meals (steamed fish & greens).' },
-                { title: 'Daily Weight Check', body: 'Record morning weight; report sudden +1.5 kg gain over 2 days to your care team.' },
-                { title: 'Telehealth Follow-Up', body: 'Video review scheduled Thursday at 10:00 AM WAT with Cardiology Nurse.' }
+            diabetes: [
+                { title: 'Glucose & Medication Plan', body: 'Log fasting & post-meal blood sugar; take prescribed insulin or metformin on schedule.' },
+                { title: 'Low-Glycemic Local Meals', body: 'Portion-controlled beans, unripe plantain, leafy greens (ugu/bitterleaf), and grilled fish.' },
+                { title: 'Foot & Nerve Care', body: 'Daily foot check for cuts or numbness; never walk barefoot.' },
+                { title: 'Hypo / Hyper Alert Rule', body: 'Report blood sugar < 70 mg/dL or > 250 mg/dL with nausea to your clinic.' }
             ],
-            cancer: [
-                { title: 'Treatment & Meds', body: 'Scheduled anti-nausea and pain-relief plan approved by your oncology team.' },
-                { title: 'Gentle Nutrition', body: 'Small, frequent protein-rich meals (pap + egg/fish, soft beans) to maintain strength.' },
-                { title: 'Fever Watch', body: 'Check temperature twice daily; report >= 38.0°C immediately to your oncology clinic.' },
-                { title: 'Comfort & Mobility', body: '10-minute gentle breathing or chair stretches on low-fatigue afternoons.' }
+            liver: [
+                { title: 'Hepatic Medication Safety', body: 'Strict avoidance of unprescribed painkillers, alcohol, and unverified herbal mixtures.' },
+                { title: 'Low-Sodium Soft Nutrition', body: 'Small, frequent low-salt meals (pap with egg white/fish, soft rice & vegetables).' },
+                { title: 'Jaundice & Belly Swelling Check', body: 'Monitor eye yellowing, abdominal fullness, or sudden confusion.' },
+                { title: 'Hepatology Tele-Sync', body: 'Weekly remote liver-function & symptom check with your care team.' }
             ],
             kidney: [
-                { title: 'Renal Medication Plan', body: 'Blood pressure and kidney-protective schedule synced with your nephrology clinic.' },
-                { title: 'Renal-Friendly Meals', body: 'Controlled potassium/phosphorus Nigerian meal portions reviewed by your dietitian.' },
-                { title: 'Swelling & Output Check', body: 'Monitor ankle swelling, fatigue, and daily hydration targets.' },
-                { title: 'Dialysis / Lab Sync', body: 'Next lab review & remote consultation ready for Friday.' }
-            ],
-            copd: [
-                { title: 'Inhaler & Breathing Plan', body: 'Daily maintenance inhaler reminders plus pursed-lip breathing exercises.' },
-                { title: 'Air & Rest Environment', body: 'Keep sleeping space dust-free and smoke-free for easier nighttime breathing.' },
-                { title: 'Breathlessness Log', body: 'Track shortness of breath during daily dressing or short walks.' },
-                { title: 'Pulmonary Tele-Check', body: 'Remote respiratory nurse check-in available for nonurgent changes.' }
+                { title: 'Renal Protection Plan', body: 'Blood pressure & kidney-protective meds on schedule; avoid NSAID painkillers.' },
+                { title: 'Fluid & Electrolyte Balance', body: 'Measure daily fluid intake and limit high-salt seasonings and excess potassium.' },
+                { title: 'Ankle & Morning Swelling', body: 'Track morning weight and ankle swelling; report sudden drops in urine output.' },
+                { title: 'Nephrology / Dialysis Sync', body: 'Lab trends and remote nurse review ready before your next clinic visit.' }
             ]
         };
 
-        const carepathGrid = document.getElementById('carepathGrid');
+        const GUARD_DATA = {
+            nsaid: {
+                risk: 'High Risk (Kidneys & Liver)',
+                cls: 'guard-danger',
+                detail: 'NSAIDs (Ibuprofen, Diclofenac) can reduce kidney blood flow and irritate the liver/stomach.',
+                safe: 'Safer Step: Ask your doctor which pain reliever and dose is safe for your kidney & liver function.'
+            },
+            herbs: {
+                risk: 'High Risk (Liver & Kidneys)',
+                cls: 'guard-danger',
+                detail: 'Unmeasured herbal mixtures can trigger acute liver injury, kidney strain, or sudden blood sugar drops.',
+                safe: 'Safer Step: Share any supplement with your clinician before taking it alongside prescribed drugs.'
+            },
+            maggi: {
+                risk: 'Moderate-High Risk (Kidneys & Liver)',
+                cls: 'guard-warn',
+                detail: 'Excess sodium worsens fluid retention, ankle/belly swelling, and blood pressure.',
+                safe: 'Safer Step: Flavor meals with natural herbs (ginger, garlic, scent leaf, onion) instead of extra salt.'
+            },
+            soda: {
+                risk: 'High Risk (Diabetes & Fatty Liver)',
+                cls: 'guard-danger',
+                detail: 'Liquid sugars spike blood glucose rapidly and increase liver fat stress.',
+                safe: 'Safer Step: Choose plain water, unsweetened zobo, or doctor-approved hydration.'
+            },
+            potassium: {
+                risk: 'Caution for Kidney Disease',
+                cls: 'guard-warn',
+                detail: 'Reduced kidney function can cause potassium buildup, affecting heart rhythm.',
+                safe: 'Safer Step: Follow your dietitian\'s portion guide for fruits, beans, and juices.'
+            }
+        };
+
         const conditionSelect = document.getElementById('conditionSelect');
+        const carepathGrid = document.getElementById('carepathGrid');
+        const guardSelect = document.getElementById('guardSelect');
+        const guardResult = document.getElementById('guardResult');
+        const smsPreview = document.getElementById('smsPreview');
+        const radarLog = document.getElementById('radarLog');
+        const triageBanner = document.getElementById('triageBanner');
+
+        let latestRadar = { sugar: 118, swelling: 'None', fluid: 1.5, pain: 3 };
+        const RADAR_KEY = 'lifebridge_dlk_logs';
+        let radarLogs = JSON.parse(localStorage.getItem(RADAR_KEY) || '[]');
 
         function renderCarepath() {
-            const items = CAREPATHS[conditionSelect.value] || CAREPATHS.heart;
-            carepathGrid.innerHTML = items.map((item) => `
-                <article class="cp-card">
-                    <h4>${item.title}</h4>
-                    <p>${item.body}</p>
-                </article>
+            const items = CAREPATHS[conditionSelect.value] || CAREPATHS.diabetes;
+            carepathGrid.innerHTML = items.map((i) => `
+                <article class="cp-card"><h4>${i.title}</h4><p>${i.body}</p></article>
             `).join('');
+            updateSmsCard();
         }
-        conditionSelect.addEventListener('change', renderCarepath);
-        renderCarepath();
 
-        // Language switcher
+        function renderGuard() {
+            const g = GUARD_DATA[guardSelect.value] || GUARD_DATA.nsaid;
+            guardResult.className = `guard-result ${g.cls}`;
+            guardResult.innerHTML = `
+                <strong>${g.risk}</strong>
+                <p>${g.detail}</p>
+                <p class="safe-tip">${g.safe}</p>
+            `;
+        }
+
+        function updateSmsCard() {
+            const cond = conditionSelect.options[conditionSelect.selectedIndex].text.split(' ')[0];
+            smsPreview.textContent = `LIFEBRIDGE SMS | Cond: ${cond} | Sugar: ${latestRadar.sugar} mg/dL | Swelling: ${latestRadar.swelling} | Fluid: ${latestRadar.fluid}L | Pain: ${latestRadar.pain}/10 | Caregiver: ${document.getElementById('caregiverToggle').checked ? 'ON' : 'OFF'}`;
+        }
+
+        function renderRadarLogs() {
+            radarLog.innerHTML = radarLogs.length
+                ? radarLogs.slice(0, 3).map((l) => `<li><strong>${l.tier}</strong> (${l.time}) — Sugar ${l.sugar} mg/dL, Swelling: ${l.swelling}, Fluid: ${l.fluid}L</li>`).join('')
+                : '<li class="muted-sm">No organ radar check-ins yet.</li>';
+        }
+
+        document.getElementById('radarForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const sugar = Number(document.getElementById('sugarVal').value);
+            const swelling = document.getElementById('swellingVal').value;
+            const fluid = parseFloat(document.getElementById('fluidIn').value);
+            const pain = Number(document.getElementById('painScore').value);
+
+            latestRadar = { sugar, swelling, fluid, pain };
+
+            let tier = 'Stable Routine Check-In';
+            let cls = 'tier-routine';
+            let msg = 'Routine Check-In: Sugar, fluid, and swelling look steady. Continue your CarePath.';
+
+            if (sugar < 70 || sugar >= 250 || swelling === 'Noticeable' || pain >= 8) {
+                tier = 'Urgent Clinical Alert';
+                cls = 'tier-emergency';
+                msg = 'Urgent Warning: Low/high blood sugar (<70 or >=250 mg/dL), noticeable swelling, or severe pain detected. Contact your clinic or emergency care immediately.';
+            } else if (sugar >= 180 || swelling === 'Mild' || pain >= 5) {
+                tier = 'Clinician Review Recommended';
+                cls = 'tier-concern';
+                msg = 'Nonurgent Review: Elevated sugar or mild swelling logged for remote clinician review.';
+            }
+
+            triageBanner.className = `triage-banner show ${cls}`;
+            triageBanner.textContent = msg;
+
+            radarLogs.unshift({
+                tier, sugar, swelling, fluid,
+                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+            });
+            localStorage.setItem(RADAR_KEY, JSON.stringify(radarLogs));
+            renderRadarLogs();
+            updateSmsCard();
+        });
+
+        document.getElementById('copySmsBtn').addEventListener('click', () => {
+            navigator.clipboard?.writeText(smsPreview.textContent).then(() => {
+                document.getElementById('copyStatus').textContent = 'Copied! Ready to paste into SMS or WhatsApp.';
+            }).catch(() => {
+                document.getElementById('copyStatus').textContent = 'Summary ready above.';
+            });
+        });
+
         document.getElementById('langSelect').addEventListener('change', (e) => {
             const c = LANG_COPY[e.target.value] || LANG_COPY.en;
             document.getElementById('taglineText').textContent = c.tagline;
             document.getElementById('carepathHeading').textContent = c.carepath;
+            document.getElementById('guardHeading').textContent = c.guard;
+            document.getElementById('radarHeading').textContent = c.radar;
+            document.getElementById('smsHeading').textContent = c.sms;
             document.getElementById('outcomesHeading').textContent = c.outcomes;
-            document.getElementById('triageHeading').textContent = c.triage;
-            document.getElementById('evidenceHeading').textContent = c.evidence;
-            document.getElementById('supportHeading').textContent = c.support;
         });
 
-        // Caregiver mode
-        const caregiverToggle = document.getElementById('caregiverToggle');
-        const caregiverBadge = document.getElementById('caregiverBadge');
-        const caregiverNoteBox = document.getElementById('caregiverNoteBox');
-
-        caregiverToggle.addEventListener('change', () => {
-            const on = caregiverToggle.checked;
-            caregiverBadge.textContent = on ? 'Caregiver Active' : 'Patient View';
-            caregiverNoteBox.innerHTML = on
-                ? '<strong>Caregiver Collaboration Active</strong><p>Shared alerts enabled: Family caregiver &amp; primary hospital desk receive nonurgent and urgent check-in summaries.</p>'
-                : '<strong>Caregiver Coordination</strong><p>Enable <em>Caregiver Mode</em> above to view shared family reminders and emergency hospital contacts.</p>';
+        document.getElementById('caregiverToggle').addEventListener('change', (e) => {
+            const on = e.target.checked;
+            document.getElementById('caregiverBadge').textContent = on ? 'Caregiver Active' : 'Patient View';
+            updateSmsCard();
         });
 
-        // Outcome sliders
         [['inClinical', 'valClinical'], ['inRelief', 'valRelief'], ['inQol', 'valQol']].forEach(([inId, valId]) => {
             const inp = document.getElementById(inId);
             const out = document.getElementById(valId);
             inp.addEventListener('input', () => { out.textContent = `${inp.value}%`; });
         });
 
-        // 3-Tier Triage
-        const TRIAGE_KEY = 'lifebridge_triage_logs';
-        let triageLogs = JSON.parse(localStorage.getItem(TRIAGE_KEY) || '[]');
-        const triageBanner = document.getElementById('triageBanner');
-        const triageLog = document.getElementById('triageLog');
+        conditionSelect.addEventListener('change', renderCarepath);
+        guardSelect.addEventListener('change', renderGuard);
 
-        function renderTriageLogs() {
-            triageLog.innerHTML = triageLogs.length
-                ? triageLogs.slice(0, 3).map((l) => `<li><strong>${l.tier}</strong> (${l.time}) — Pain ${l.pain}/10, Breath ${l.breath}/10, ${l.temp}°C</li>`).join('')
-                : '<li class="muted-sm">No triage check-ins recorded yet.</li>';
-        }
-
-        document.getElementById('triageForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const pain = Number(document.getElementById('painScore').value);
-            const breath = Number(document.getElementById('breathScore').value);
-            const temp = parseFloat(document.getElementById('tempVal').value);
-            const need = document.getElementById('needType').value;
-
-            let tier = 'Routine Guidance';
-            let cls = 'tier-routine';
-            let msg = 'Routine Check-In: Recorded in your Personal Health Twin. Continue your approved CarePath and verified self-care guidance.';
-
-            if (need === 'emergency' || temp >= 38.0 || pain >= 8 || breath >= 8) {
-                tier = 'Potential Emergency';
-                cls = 'tier-emergency';
-                msg = 'Potential Medical Emergency: Seek immediate emergency care and alert your designated hospital emergency contact now.';
-            } else if (need === 'concern' || pain >= 5 || breath >= 5) {
-                tier = 'Nonurgent Clinician Review';
-                cls = 'tier-concern';
-                msg = 'Nonurgent Concern: Your symptom report has been queued for remote clinician review and telehealth follow-up.';
-            }
-
-            triageBanner.className = `triage-banner show ${cls}`;
-            triageBanner.textContent = msg;
-
-            triageLogs.unshift({
-                tier,
-                pain,
-                breath,
-                temp,
-                time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-            });
-            localStorage.setItem(TRIAGE_KEY, JSON.stringify(triageLogs));
-            renderTriageLogs();
-        });
-
-        renderTriageLogs();
+        renderCarepath();
+        renderGuard();
+        renderRadarLogs();
     </script>
 </body>
 </html>
