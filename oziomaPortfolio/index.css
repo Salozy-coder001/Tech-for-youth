@@ -110,13 +110,12 @@ a {
 
 /* ================= HERO ================= */
 .sec2 {
-    min-height: 85vh;
     max-width: 1280px;
     margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 56px 5%;
+    padding: 44px 5% 40px;
     gap: 48px;
 }
 
@@ -233,8 +232,8 @@ a {
 }
 
 .hero-img {
-    width: 380px;
-    height: 460px;
+    width: 360px;
+    height: 430px;
     flex-shrink: 0;
 }
 
@@ -246,11 +245,15 @@ a {
     display: block;
 }
 
+.hero-img img {
+    object-position: center 65%;
+}
+
 /* ================= SECTIONS ================= */
 .section {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 68px 5%;
+    padding: 48px 5%;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
